@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infosys Form</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 0;
+            background: #f5f5f5;
+            color: #333;
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            padding: 20px 40px;
+            border-bottom: 1px solid #ddd;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            color: #0078d4;
+            margin: 0;
+        }
+        .header2 h4{
+            padding-right:850px;
+        }
+
+        .menu a {
+            margin-left: 20px;
+            text-decoration: none;
+            color: #333;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        /* Purple Banner */
+        .banner {
+            background: hsl(333, 70%, 35%);
+            color: white;
+            text-align: center;
+            padding: 40px 10px;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        /* Form Container */
+        .form-box {
+            width: 80%;
+            max-width: 700px;
+            margin: 30px auto;
+        }
+
+        label {
+            font-size: 14px;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #8cd3d3;
+            border-radius: 6px;
+            margin-bottom: 18px;
+        }
+
+        textarea {
+            height: 100px;
+            resize: none;
+        }
+
+        .toggle {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        /* Custom Toggle Button */
+        .toggle input {
+            width: 40px;
+            height: 20px;
+            margin-right: 10px;
+        }
+
+        /* Submit Button */
+        .btn {
+            background: #6a1b9a;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            border-radius: 6px;
+        }
+
+        .btn:hover {
+            background: #51157a;
+        }
+
+        /* Footer */
+        footer {
+            background: #e8e8e8;
+            padding: 40px;
+            margin-top: 40px;
+            text-align: center;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    
+    <!-- Banner -->
+    <div class="banner">
+        Connect with the Infosys Knowledge Institute
+    </div>
+
+    <!-- Form Section -->
+    <div class="form-box">
+        <form id="contactForm">
+
+            <label>FIRST NAME*</label>
+            <input type="text" required>
+
+            <label>LAST NAME*</label>
+            <input type="text" required>
+
+            <label>EMAIL*</label>
+            <input type="email" required>
+
+            <label>COMPANY*</label>
+            <input type="text" required>
+
+            <label>SUBJECT*</label>
+            <input type="text" required>
+
+            <label>SHARE YOUR IDEAS</label>
+            <textarea></textarea>
+
+            <div class="toggle">
+                <input type="checkbox" id="toggleCheck">
+                <label for="toggleCheck">Opt in for insights from Infosys Knowledge Institute</label>
+            </div>
+
+            <button class="btn" type="button" onclick="submitForm()">SUBMIT</button>
+        </form>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        © 2025 Infosys Knowledge Institute - Demo Page
+    </footer>
+
+    <script>
+        function submitForm() {
+            alert("Form Submitted Successfully!");
+        }
+    </script>
+
+</body>
+
+</html>

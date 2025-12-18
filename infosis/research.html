@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Research Section</title>
+    <style>
+        /* Basic Reset and Font */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #fff; /* White background for the main page area */
+}
+
+/* --- Top Research Header Bar --- */
+.research-header-bar {
+    background-color: #c44f3d; /* The specific reddish-orange color from the image */
+    color: white;
+    padding: 30px 5%; /* Vertical padding and 5% left/right padding */
+    display: flex;
+    justify-content: space-between; /* Space out the text and buttons */
+    align-items: flex-end; /* Align title/subtitle to the bottom */
+}
+
+
+
+.title {
+    font-size: 2.5em;
+    font-weight: bold;
+    margin: 0;
+    line-height: 1;
+    color: whitesmoke;
+}
+
+.subtitle {
+    font-size: 1em;
+    margin: 5px 0 0;
+}
+
+.header-actions {
+    display: flex;
+    gap: 10px; /* Space between buttons */
+}
+
+.action-button {
+    text-decoration: none;
+    padding: 8px 15px;
+    font-size: 0.8em;
+    font-weight: bold;
+    border: 1px solid white;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.save-preference {
+    color: white;
+
+}
+
+.modify-filters {
+    background-color: transparent;
+    color: white;
+}
+
+.action-button:hover {
+    opacity: 0.8;
+}
+
+/* --- Main Content and Featured Report --- */
+.content-container {
+    display: flex;
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 5%; /* Match header padding */
+}
+
+.featured-report-card {
+    display: flex;
+    
+}
+
+.report-image-area {
+    position: relative;
+    flex: 3; /* Image takes up more width */
+    max-width: 600px;
+}
+
+.report-image {
+    width: 55%;
+    height: auto;
+    display: block;
+}
+
+.feature-tag {
+    position: absolute;
+    top: 0;
+    left: 0;
+    background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent black */
+    color: white;
+    padding: 5px 10px;
+    font-size: 0.7em;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.report-details {
+    position:absolute;
+    left:40%;
+
+}
+
+.report-type {
+    text-transform: uppercase;
+    font-size: 0.8em;
+    color: #666;
+    margin: 0 0 5px;
+}
+
+.report-title {
+    font-size: 1.8em;
+    font-weight: normal;
+    margin: 0 0 15px;
+}
+
+.report-summary {
+    font-size: 1em;
+    color: #555;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+.report-date {
+    font-size: 0.9em;
+    color: #777;
+    border-top: 1px solid #eee;
+    padding-top: 10px;
+}
+
+
+
+    .header-actions {
+        margin-top: 15px;
+        width: 30%;
+        justify-content: space-between;
+    }
+
+    .action-button {
+        flex: 1;
+        text-align: center;
+    }
+
+    .featured-report-card {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .report-image-area {
+        max-width: none;
+    }
+
+
+  
+
+
+
+.container {
+    width: 80%;
+    margin: 40px auto;
+}
+
+.card {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 45px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #ddd;
+}
+
+.card-img {
+    width: 260px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.card-content {
+    flex: 1;
+}
+
+.tag {
+    font-size: 12px;
+    font-weight: bold;
+    color: #666;
+    margin-bottom: 5px;
+}
+
+h2 {
+    font-size: 20px;
+    margin: 5px 0;
+    color: #222;
+}
+
+.desc {
+    font-size: 14px;
+    color: #555;
+    width: 90%;
+    line-height: 1.4;
+}
+
+.meta {
+    font-size: 13px;
+    color: #777;
+    margin-top: 8px;
+}
+
+.most-popular {
+    background: #cde4f3;
+    padding: 20px;
+    font-weight: bold;
+    width: 100%;
+    text-align: left;
+    color: #555;
+    margin-bottom: 30px;
+    border-radius: 4px;}
+
+
+.container {
+    width: 85%;
+    margin: 40px auto;
+}
+
+.title {
+    font-size: 36px;
+    margin-bottom: 30px;
+    color: #222;
+}
+
+/* Big card layout */
+.big-card {
+    display: flex;
+    gap: 25px;
+    background: #f2e6df;
+    padding: 25px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+}
+
+.big-card.second {
+    background: #ffffff;
+}
+
+.big-img {
+    width: 420px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.big-content {
+    flex: 1;
+}
+
+.tag {
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: #777;
+    margin-bottom: 5px;
+}
+
+h2 {
+    font-size: 24px;
+    margin: 5px 0 12px 0;
+    color: #222;
+}
+
+.desc {
+    font-size: 15px;
+    line-height: 1.5;
+    width: 90%;
+    color: #555;
+}
+
+.date {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #777;
+}
+
+/* Divider */
+.divider {
+    border: none;
+    border-top: 1px solid #d9d9d9;
+    margin: 25px 0;
+}
+
+/* Small cards row */
+.small-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 40px;
+}
+
+.small-card {
+    width: 30%;
+}
+
+.small-img {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.small-card h3 {
+    font-size: 16px;
+    margin-top: 8px;
+    color: #333;
+    line-height: 1.3;
+}
+
+
+
+
+
+
+    </style>
+</head>
+<body>
+
+    <div class="research-header-bar">
+        <div class="header-content">
+            <h2 class="title">Research</h2>
+            <p class="subtitle">Deep dives and data on the themes that matter</p>
+        </div>
+        <div class="header-actions">
+            <a href="save-preference.html" class="action-button save-preference">SAVE PREFERENCE</a>
+            <a href="modify-filters.html" class="action-button modify-filters">MODIFY FILTERS</a>
+        </div>
+    </div>
+
+    <div class="content-container">
+        <div class="featured-report-card">
+            <div class="report-image-area">
+                <span class="feature-tag">FEATURED</span>
+                <img src="./pics/img1.avif" alt="Two men collaborating on a computer screen showing 3D automotive design." class="report-image">
+            </div>
+            <div class="report-details">
+                <p class="report-type">REPORT</p>
+                <h3 class="report-title">Automotive Industry Outlook 2025</h3>
+                <p class="report-summary">
+                    The automotive industry faces two primary imperatives in 2025: electrification of mobility,
+                    and emergence of software-defined vehicles, with both trends experiencing a push for
+                    faster and wider adoption but also significant challenges.
+                </p>
+                <p class="report-date">28 Jul, 2025</p>
+            </div>
+        </div>
+        </div>
+
+
+
+   
+
+
+    <!-- Content Wrapper -->
+    <div class="container">
+
+        <!-- Card 1 -->
+        <div class="card">
+            <img src="./pics/img2.jpg" class="card-img">
+            <div class="card-content">
+                <p class="tag">REPORT</p>
+                <h2>AI in CPG: Business Value Radar 2025</h2>
+                <p class="desc">
+                    AI use cases in CPG generate tangible business value, on par with the industry average.
+                    Yet, achieving AI success remains challenging. Learn the strategic shift needed for success.
+                </p>
+                <p class="meta">Nov 04, 2025 | By Priyanka Halidpur, Neeraj Singhi</p>
+            </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="card">
+            <img src="./pics/img3.webp" class="card-img">
+            <div class="card-content">
+                <p class="tag">REPORT</p>
+                <h2>Enterprise AI architecture and technology: Designing the autonomous future</h2>
+                <p class="desc">
+                    Artificial intelligence (AI) is accelerating through transformative breakthroughs in agentic systems,
+                    multimodal processing, and frontier cognitive architectures.
+                </p>
+                <p class="meta">Nov 04, 2025</p>
+            </div>
+        </div>
+
+
+        <!-- Card 3 -->
+        <div class="card">
+            <img src="./pics/img4.avif" class="card-img">
+            <div class="card-content">
+                <p class="tag">REPORT</p>
+                <h2>Telecom industry outlook 2025</h2>
+                <p class="desc">
+                    The 2025 telecom industry is at a pivotal moment, balancing flat revenues and rising costs
+                    with investments in AI, cloud, and quantum technologies.
+                </p>
+            </div>
+        </div>
+        <!-- Card 4 -->
+        <div class="card">
+            <img src="./pics/img5.avif" class="card-img">
+            <div class="card-content">
+                <p class="tag">REPORT</p>
+                <h2>Navigate towards an AI-first insurer</h2>
+                <p class="desc">
+                    To succeed in the AI-powered industry, insurers must double down on AI or be left behind. Where to invest and how to realize the outcomes requires a robust AI strategy.
+
+
+                </p>
+            </div>
+        </div>
+        <!-- Card 4 -->
+        <div class="card">
+            <img src="./pics/img6.avif" class="card-img">
+            <div class="card-content">
+                <p class="tag">REPORT</p>
+                <h2>Tech Navigator:Second Edition-applying agrntic AI to industries</h2>
+                <p class="desc">
+                    Agentic AI is already proving its value in broad domains, such as IT, business operations, and information intensive business processes. However, in this new Tech Navigator report, we shine a spotlight on how Infosys is using agentic AI to solve real-world challenges in five distinct industries.
+
+
+                </p>
+            </div>
+        </div>
+
+                    
+
+        
+
+    </div>
+
+
+    <div class="container">
+
+        <h1 class="title">Featured Collection</h1>
+
+        <!-- Main Big Card -->
+        <div class="big-card">
+            <img src="./pics/img7.avif" class="big-img">
+
+            <div class="big-content">
+                <p class="tag">REPORT</p>
+                <h2>CPG Industry Outlook 2025</h2>
+                <p class="desc">
+                    CPG growth will be driven by AI-powered innovation, strategic M&A, 
+                    and investments in consumer intelligence and outsourcing to boost resilience and efficiency.
+                </p>
+                <p class="date">19 Aug, 2025</p>
+            </div>
+        </div>
+
+        <hr class="divider">
+
+        <!-- 3 Small Cards Row -->
+        <div class="small-row">
+
+            <div class="small-card">
+                <img src="./pics/img8.avif" class="small-img">
+                <p class="tag">REPORT</p>
+                <h3>AI Business Value Radar: Life Sciences Edition</h3>
+            </div>
+
+            <div class="small-card">
+                <img src="./pics/img9.webp" class="small-img">
+                <p class="tag">REPORT</p>
+                <h3>Infosys Healthcare Market Outlook 2025</h3>
+            </div>
+
+            <div class="small-card">
+                <img src="./pics/img10.avif" class="small-img">
+                <p class="tag">REPORT</p>
+                <h3>Infosys Consumer, Retail & Logistics Journal: Shaping Tomorrow with AI</h3>
+            </div>
+        </div>
+
+        <!-- Another Big Card -->
+        <div class="big-card second">
+            <img src="./pics/img11.avif" class="big-img">
+            <div class="big-content">
+                <p class="tag">REPORT</p>
+                <h2>Enterprise AI: The board’s role in strategic governance
+</h2>
+                <p class="desc">
+                   AI governance must catch up and keep pace with this fast-moving technology. Only then can the board provide clear, explicit leadership. While some organizations are proactively redefining their structures to lead in the transition to enterprise AI, others risk falling behind, ceding ground to better-prepared competitors.
+
+
+                </p>
+                <p class="date">Oct 13, 2025 | By Jeff Mosier, Jeff Kavanaugh</p>
+            </div>
+        </div>
+        <div class="big-card second">
+            <img src="./pics/img12.avif" class="big-img">
+            <div class="big-content">
+                <p class="tag">REPORT</p>
+                <h2>Travel Industry Outlook 2025</h2>
+                <p class="desc">
+                    Success for the travel industry relies on leveraging AI, delighting travelers with tailored experiences, and navigating safety and regulatory challenges.
+
+
+                </p>
+                <p class="date">Oct 13, 2025 | By Jeff Mosier, Jeff Kavanaugh</p>
+            </div>
+        </div>
+        <div class="big-card second">
+            <img src="./pics/img13.webp" class="big-img">
+            <div class="big-content">
+                <p class="tag">REPORT</p>
+                <h2>How AI is transforming professional services
+</h2>
+                <p class="desc">
+                    AI, powered by large language models, is accelerating innovation in professional services by unlocking unstructured data, streamlining expert workflows, and enhancing competitive advantage.
+
+
+                </p>
+                <p class="date">Oct 13, 2025 | By Jeff Mosier, Jeff Kavanaugh</p>
+            </div>
+        </div>
+        <div class="big-card second">
+            <img src="./pics/img14.webp" class="big-img">
+            <div class="big-content">
+                <p class="tag">REPORT</p>
+                <h2>Infosys Healthcare Market Outlook 2025
+</h2>
+                <p class="desc">
+                    The US healthcare system faces longstanding challenges and new headwinds. Some are beyond the control of healthcare providers and payers. But technology modernization, operating model upgrades and the effective adoption of artificial intelligence offer practical ways for caregivers and affiliated enterprises to better fulfill the mission of healthcare.
+
+
+                </p>
+                <p class="date">Oct 13, 2025 | By Jeff Mosier, Jeff Kavanaugh</p>
+            </div>
+        </div>
+        <div class="big-card second">
+            <img src="./pics/img15.avif" class="big-img">
+            <div class="big-content">
+                <p class="tag">REPORT</p>
+                <h2>Infosys Consumer, Retail, and Logistics Journal: Shaping Tomorrow with AI
+
+</h2>
+                <p class="desc">
+                    
+                    
+                    Six powerful trends are transforming the CPG, retail, and logistics industries in today’s dynamic market and setting the course for the future
+                </p>
+                <p class="date">Oct 13, 2025 | By Jeff Mosier, Jeff Kavanaugh</p>
+            </div>
+        </div>
+
+    </div>
+
+
+
+</body>
+</html>
+
+
+
+

@@ -1,0 +1,33 @@
+:root {
+    scroll-behavior: smooth
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:hover {
+    -webkit-text-fill-color: #fff !important;
+    -webkit-box-shadow: 0 0 0 1000px #3fa8f3 inset !important;
+    box-shadow: 0 0 0 1000px #3fa8f3 inset !important;
+    transition: background-color 1s ease-in-out 0s !important
+}
+
+@media (min-width:990px) {
+    #section01:before {
+        content: " ";
+        position: absolute;
+        right: 0;
+        height: 1px;
+        width: 50%;
+        background-color: #fff;
+        box-shadow: 0 0 64px 74px rgba(255, 255, 255, .8)
+    }
+}
+
+.team-left-contant-block p,
+.team-right-contant-block p {
+    text-align: justify
+}
+
+.map-tab-bottom {
+    background-color: #fff !important
+}

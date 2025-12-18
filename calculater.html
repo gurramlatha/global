@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Calculator</title>
+  <link rel="stylesheet" href="./calculater.css">
+</head>
+<body>
+  <div class="calculator">
+    <h2>Simple Calculator</h2>
+
+    <div class="inputs">
+      <input type="number" id="num1" placeholder="Enter Number 1">
+      <input type="number" id="num2" placeholder="Enter Number 2">
+      <input type="text" id="result" placeholder="Result" readonly>
+    </div>
+
+    <div class="buttons">
+      <button onclick="calculate('%')">%</button>
+      <button onclick="calculate('+')">+</button>
+      <button onclick="calculate('-')">-</button>
+      <button onclick="calculate('*')">*</button>
+      <button onclick="calculate('/')">/</button>
+      <button onclick="resetCalc()">Reset</button>
+    </div>
+  </div>
+
+  <script src="./calculater.js"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OTP Generator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f3f5f9;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+    .otp-box {
+      background: white;
+      padding: 20px 40px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+    #otp {
+      font-size: 2em;
+      color: #007bff;
+      margin: 15px 0;
+      letter-spacing: 8px;
+    }
+    button {
+      background-color: #007bff;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      font-size: 1em;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <div class="otp-box">
+    <h2>Your OTP</h2>
+    <div id="otp">----</div>
+    <button onclick="generateOTP()">Generate OTP</button>
+  </div>
+
+  <script>
+    function generateOTP() {
+      let otp = '';
+      for (let i = 0; i < 4; i++) { // loop runs 4 times
+        otp += Math.floor(Math.random() * 10); // adds random digit 0–9
+      }
+      document.getElementById('otp').textContent = otp;
+    }
+  </script>
+</body>
+</html>

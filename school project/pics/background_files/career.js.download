@@ -1,0 +1,50 @@
+// Form Element
+var $form = $('#careerFormGlobal');
+
+
+
+// On Form Submission
+$form.on('submit', function (e) {
+  e.preventDefault();
+  console.log("DATA : ", getData($form))
+  // Google Script Request URL
+  var url = "https://script.google.com/macros/s/AKfycbwL3Zm2TidOkYra9uC4Yprl61dTjN7dZpYZMtUMePVW6VqOnzI/exec";
+
+  var jqxhr = $.ajax({
+    url: url,
+    method: "GET",
+    dataType: "json",
+    data: getData($form),
+    error: function () {
+      swal('Oops!', 'Somthing went Wrong. Please try again!', 'error');
+    } // On Error
+  });
+  let gifUrl = "assets/images/load-infinity.gif";
+  swal({
+    title: "",
+    icon: gifUrl,
+    button: false,
+    closeOnClickOutside: false
+  }); // Loading for Submission
+  return false;
+})
+
+$(document).ajaxSuccess(() => {
+  // alert("Success");
+  swal('Thank You!', 'Your request has been submitted!', 'success');
+  $form.trigger("reset");
+  // $("#careerModalCloseBtn").click();
+  $("#outerModel").modal('hide');
+  $(".modal-backdrop").css({
+    "display": "none"
+  });
+
+})
+
+function getData(formElement) {
+  var fields = formElement.serializeArray().reduce(function (obj, item) {
+    obj[item.name] = item.value;
+    return obj;
+  }, {})
+  return fields;
+}

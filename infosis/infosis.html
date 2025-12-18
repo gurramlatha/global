@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Infosys Style Section</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+<style>
+    body{
+        margin:0;
+        font-family: Arial, Helvetica, sans-serif;
+        background:#f2f2f2;
+    }
+
+
+/* NAVBAR */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 40px;
+    border-bottom: 1px solid #ddd;
+    background: white;
+    align-items: center;
+}
+
+.left-section {
+    display: flex;
+    align-items: center;
+}
+
+.logo {
+    height: 28px;
+    margin-right: 10px;
+}
+
+.subtext {
+    color: #555;
+}
+
+/* MENU LINKS */
+.right-section a,
+.drop-btn {
+    margin-left: 30px;
+    text-decoration: none;
+    color: #333;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* DROPDOWN CONTAINER */
+.dropdown {
+    position: relative;
+    cursor: pointer;
+}
+
+.dropdown input {
+    display: none; /* hide checkbox */
+}
+
+/* DROPDOWN MENU */
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 30px;
+    left: 0;
+    width: 200px;
+    background: white;
+    border: 1px solid #ddd;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    padding: 10px 0;
+    z-index: 10;
+}
+
+/* WHEN USER CLICKS "LEARN" */
+.dropdown input:checked ~ .dropdown-menu {
+    display: block;
+}
+
+/* DROPDOWN LIST */
+.dropdown-menu ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.dropdown-menu li {
+    padding: 10px 15px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+}
+
+.dropdown-menu li:last-child {
+    border-bottom: none;
+}
+
+.dropdown-menu a {
+    text-decoration: none;
+    color: #333;
+    width: 100%;
+}
+
+/* SIGN IN */
+.signin {
+    color: #0074ff;
+    font-weight: bold;
+}
+
+    /* HERO SECTION */
+    .hero{
+        position: relative;
+        background: url('./pics/backgroundimage.avif') center/cover no-repeat;
+        height: 450px;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        padding-left: 60px;
+    }
+
+    /* Dark overlay */
+    .hero::before{
+        content:"";
+        position:absolute;
+        top:0; left:0;
+        width:100%; height:100%;
+        background: rgba(0,0,0,0.55);
+    }
+
+    .hero-content{
+        position: relative;
+        max-width: 600px;
+    }
+
+    .tag{
+        background:#1e90ff;
+        padding:6px 14px;
+        display: inline-block;
+        border-radius: 4px;
+        font-size:14px;
+        font-weight:bold;
+        margin-bottom:12px;
+    }
+
+    .hero h1{
+        font-size:42px;
+        font-weight:700;
+        line-height:1.2;
+        margin:0;
+    }
+
+    /* CARD SECTION */
+    .card-container{
+        display:flex;
+        justify-content: center;
+        padding: 20px 40px;
+        gap: 18px;
+        margin-top: -70px; /* lift cards upward */
+        position: relative;
+        z-index: 10;
+    }
+
+    .card{
+        background:#fff;
+        width:260px;
+        padding:18px 18px 25px;
+        border-radius:10px;
+        box-shadow:0 4px 10px rgba(0,0,0,0.15);
+    }
+
+    .card h3{
+        font-size:17px;
+        margin:0 0 10px;
+        color:#222;
+    }
+
+    .card p{
+        font-size:14px;
+        color:#555;
+        line-height:1.4;
+    }
+
+    .read{
+        margin-top:12px;
+        color:#1e90ff;
+        font-size:14px;
+        font-weight:bold;
+        cursor:pointer;
+        display:flex;
+        align-items:center;
+        gap:4px;
+    }
+
+    .read:hover{
+        text-decoration:underline;
+    }
+        .grid-area {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr;
+        grid-template-rows: 300px 300px;
+        gap: 15px;
+        padding: 25px;
+    }
+
+    /* CARD BASE */
+    .card1 {
+        position: relative;
+        color: #fff;
+        border-radius: 6px;
+        overflow: hidden;
+        cursor: pointer;
+    }
+
+    .card1 img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: brightness(70%);
+        transition: 0.3s;
+    }
+
+    .card1:hover img {
+        filter: brightness(55%);
+        transform: scale(1.02);
+    }
+        .card1:hover img {
+        filter: brightness(55%);
+        transform: scale(1.02);
+    }
+
+    /* TEXT INSIDE IMAGE */
+    .card-text {
+        position: absolute;
+        bottom: 20px;
+        left: 20px;
+    }
+
+    .title {
+        font-size: 22px;
+        font-weight: bold;
+        margin-bottom: 6px;
+    }
+
+    .explore {
+        font-size: 15px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-weight: bold;
+    }
+
+    .explore::before {
+        content: "➜";
+        font-size: 16px;
+    }
+        .bottom-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+        padding: 0 25px 25px;
+        margin-top: -10px;
+    }
+
+
+
+
+
+
+
+body {
+    font-family: Arial, sans-serif;
+    background: #ffffff;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    width: 90%;
+    margin: 40px auto;
+}
+
+.heading {
+    font-size: 45px;
+    font-weight: bold;
+    margin-bottom: 40px;
+}
+
+.cards {
+    display: flex;
+    gap: 40px;
+    justify-content: space-between;
+}
+
+.card2 {
+    width: 32%;
+}
+
+.card2 img {
+    width: 100%;
+    border-radius: 3px;
+}
+
+.type {
+    color: gray;
+    font-size: 12px;
+    margin: 10px 0 5px;
+    letter-spacing: 1px;
+}
+
+.title {
+    font-size: 20px;
+    margin: 5px 0;
+    font-weight: bold;
+}
+
+.desc {
+    color: #555;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.meta {
+    margin-top: 10px;
+    color: gray;
+    font-size: 13px;
+}
+
+.our_radars{
+    margin:20px;
+}
+.image6{
+width:70%
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+/* TOP ORANGE BOXES */
+.top-boxes {
+    display: flex;
+}
+
+.top-boxes .box {
+    flex: 1;
+    background-color: #C96922;
+    padding: 30px;
+    color: white;
+    font-size: 20px;
+    text-align: center;
+    border-right: 2px solid #ffffff22;
+}
+
+/* FOOTER */
+.footer {
+    display: flex;
+    justify-content: space-around;
+    padding: 40px 20px;
+    background: #f7f7f7;
+}
+
+.footer-column h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.footer-column a {
+    display: block;
+    color: #444;
+    margin: 5px 0;
+    text-decoration: none;
+}
+
+.footer-column a:hover {
+    text-decoration: underline;
+}
+
+/* BOTTOM SECTION */
+.bottom-area {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 40px;
+    background: #ececec;
+    align-items: center;
+}
+
+.social h3 {
+    margin: 0;
+}
+
+.icons {
+    font-size: 24px;
+    margin-top: 10px;
+}
+
+.country-select label {
+    font-size: 16px;
+    display: block;
+}
+
+.country-select select {
+    margin-top: 5px;
+    padding: 8px;
+    font-size: 16px;
+}
+
+
+
+</style>
+</head>
+
+<body>
+
+
+
+
+<nav class="navbar">
+
+    <div class="left-section">
+        <img src="./pics/logo.svg" class="logo">
+        
+    </div>
+
+    <div class="right-section">
+
+        <!-- CLICK DROPDOWN USING CHECKBOX -->
+        <label class="dropdown">
+            <input type="checkbox" id="learnToggle">
+
+            <span class="drop-btn">Learn ▼</span>
+
+            <div class="dropdown-menu">
+
+                <ul>
+                    <li><a href="explore.html">Explore<span>›</span></a></li>
+                    <li><a href="research.html">Research <span>›</span></a></li>
+                    <li><a href="events.html">Perspectives <span>›</span></a></li>
+                    <li><a href="videos.html">Videos <span>›</span></a></li>
+                    <li><a href="podcasts.html">Podcasts <span>›</span></a></li>
+                    <li><a href="perspectives.html">Events <span>›</span></a></li>
+                    <li><a href="explore.html" class="explore-btn">Books<span>›</span></a></li>
+                </ul>
+
+            </div>
+        </label>
+        <label class="dropdown">   
+            
+            <input type="checkbox" id="learnToggle">
+
+            <span class="drop-btn">Connect</span>
+
+            <div class="dropdown-menu">
+          <ul>
+            <li>  <a href="connect.html">connect</a></li>
+          </ul>
+            </div>
+        </label>
+        <label class="dropdown">   
+            
+            <input type="checkbox" id="learnToggle">
+
+            <span class="drop-btn">about</span>
+
+            <div class="dropdown-menu">
+          <ul>
+            <li>  <a href="about.html">about</a></li>
+          </ul>
+            </div>
+        </label>
+
+
+        
+        <a href="#" class="signin">Sign in</a>
+        <i class="fa-solid fa-magnifying-glass"></i>
+
+    </div>
+
+</nav>
+
+
+
+
+<!-- HERO SECTION -->
+<div class="hero">
+    <div class="hero-content">
+        <div class="tag">REPORT</div>
+        <h1>Responsible Enterprise AI in the Agentic Era</h1>
+    </div>
+</div>
+
+<!-- CARD SECTION -->
+<div class="card-container">
+
+    <div class="card">
+        <h3>Infosys TechCompass</h3>
+        <p>A strategic view of how technology evolves over time and the trends that drive their adoption.</p>
+        <div class="read">Explore Now →</div>
+    </div>
+
+    <div class="card">
+        <h3>Responsible Enterprise AI in the Agentic Era</h3>
+        <p>Companies see RAI as a critical enabler for Enterprise AI success but are playing catch-up.</p>
+        <div class="read">Read More →</div>
+    </div>
+
+    <div class="card">
+        <h3>Enterprise AI: The board’s role in strategic governance</h3>
+        <p>As AI adoption accelerates, governance must evolve to enable boards to lead and keep pace.</p>
+        <div class="read">Read More →</div>
+    </div>
+
+    <div class="card">
+        <h3>Tech Navigator – Applying agentic AI to industries</h3>
+        <p>Agentic AI is transforming IT, data-driven processes, and solving real world challenges.</p>
+        <div class="read">Read More →</div>
+    </div>
+    
+</div>
+
+
+
+
+
+
+<!-- TOP GRID SECTION -->
+<div class="grid-area">
+
+    <!-- LARGE LEFT BANNER -->
+    <div class="card1">
+        <img src="./pics/image1.webp" />
+        <div class="card-text">
+            <div class="title">Logistics Industry Outlook 2025</div>
+            <div class="explore">Explore Research</div>
+        </div>
+    </div>
+
+    <!-- RIGHT SMALL TOP CARD -->
+    <div class="card1">
+        <img src="./pics/image2.avif" />
+        <div class="card-text">
+            <div class="title">Customer Engagement Platform</div>
+            <div class="explore">Explore Podcasts</div>
+        </div>
+    </div>
+
+    <!-- RIGHT SMALL TOP CARD -->
+    <div class="card1">
+        <img src="./pics/image3.avif" />
+        <div class="card-text">
+            <div class="title">Private 5G – Trends and outlook</div>
+            <div class="explore">Explore Research</div>
+        </div>
+    </div>
+
+    <!-- RIGHT SMALL BOTTOM CARD -->
+    <div class="card1">
+        <img src="./pics/image4.avif"  >
+        <div class="card-text">
+            <div class="title">How Palo Alto Networks and...</div>
+            <div class="explore">Explore Videos</div>
+        </div>
+    </div>
+
+
+    <div class="card1">
+        <img src="./pics/image6.png" class="image6">
+        <div class="card-text">
+            <div class="title">The Strategic role of data analytics in...</div>
+            <div class="explore">Explore Perspectives </div>
+        </div>
+    </div>
+    <div class="card1">
+        <img src="./pics/image11.png" class="image11">
+        <div class="card-text">
+            <div class="title">The Strategic role of data analytics in...</div>
+            <div class="explore">Explore Perspectives </div>
+        </div>
+    </div>
+
+
+
+
+
+</div>
+
+<!-- SECOND ROW FULL WIDTH -->
+<div class="bottom-row">
+
+    <div class="card1">
+        <img src="./pics/image5.webp" />
+        <div class="card-text">
+            <div class="title">How AI in semiconductor manufacturing...</div>
+            <div class="explore">Explore Perspectives</div>
+        </div>
+    </div>
+        
+
+    <div class="card1">
+        <img src="./pics/image7.jpg" />
+        <div class="card-text">
+            <div class="title">The strategic role of data analytics in...</div>
+            <div class="explore">Explore Perspectives</div>
+        </div>
+    </div>
+
+</div>
+
+
+
+<div class="our_radars">
+    <h1>Our Radars</h1>
+    <img src="./pics/Radars.png">
+</div>
+    
+
+
+
+
+    <div class="container">
+        <h1 class="heading">Most Popular</h1>
+
+        <div class="cards">
+
+            <!-- Card 1 -->
+            <div class="card2">
+                <img src="./pics/image8.jpg" alt="cart">
+                <p class="type">REPORT</p>
+                <h2 class="title">AI in CPG: Business Value Radar 2025</h2>
+                <p class="desc">
+                    AI use cases in CPG generate tangible business value, on par 
+                    with the industry average. Yet, achieving AI success remains 
+                    challenging. Learn the strategic shift needed for success.
+                </p>
+                <p class="meta">Nov 04, 2025 | 10 min</p>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="card2">
+                <img src="./pics/image9.webp" alt="vr">
+                <p class="type">REPORT</p>
+                <h2 class="title">Enterprise AI architecture and technology:
+                    Designing the autonomous future
+                </h2>
+                <p class="desc">
+                    Artificial intelligence (AI) is accelerating through 
+                    transformative breakthroughs in agentic systems, multimodal 
+                    processing, and frontier cognitive architectures.
+                </p>
+                <p class="meta">Nov 04, 2025</p>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="card2">
+                <img src="./pics/image10.webp" alt="trading">
+                <p class="type">ARTICLE</p>
+                <h2 class="title">Meet energy trading’s new challenges with AI</h2>
+                <p class="desc">
+                    Learn how artificial intelligence can help energy traders 
+                    isolate valuable signals from digital noise.
+                </p>
+                <p class="meta">Nov 04, 2025 | 15 min</p>
+            </div>
+
+        </div>
+    </div>
+
+
+
+
+
+<!-- TOP ORANGE BOXES -->
+<div class="top-boxes">
+    <div class="box">@<br>Connect with IKI</div>
+    <div class="box">👤<br>Request an Expert</div>
+    <div class="box">📄<br>Subscribe for Insights</div>
+    <div class="box">🎧<br>Subscribe for Podcasts</div>
+</div>
+
+<!-- FOOTER SECTION -->
+<footer class="footer">
+
+    <div class="footer-column">
+        <h3>Company</h3>
+        <a href="#">Navigate your next</a>
+        <a href="#">About Us</a>
+        <a href="#">Careers</a>
+        <a href="#">ESG</a>
+        <a href="#">Investors</a>
+        <a href="#">Newsroom</a>
+        <a href="#">Alumni</a>
+    </div>
+
+    <div class="footer-column">
+        <h3>Subsidiaries</h3>
+        <a href="#">EdgeVerve Systems</a>
+        <a href="#">Infosys BPM</a>
+        <a href="#">Infosys Consulting</a>
+        <a href="#">Infosys Public Services</a>
+    </div>
+
+    <div class="footer-column">
+        <h3>Programs</h3>
+        <a href="#">Infosys Foundation</a>
+        <a href="#">Infosys Foundation USA</a>
+        <a href="#">Infosys Science Foundation</a>
+        <a href="#">Infosys Leadership Institute</a>
+    </div>
+
+    <div class="footer-column">
+        <h3>Support</h3>
+        <a href="#">Terms of Use</a>
+        <a href="#">Privacy Statement</a>
+        <a href="#">Cookie Policy</a>
+        <a href="#">Safe Harbour Provision</a>
+        <a href="#">Site Map</a>
+        <a href="#">Modern Slavery Statement</a>
+        <a href="#">Payment Guide for Suppliers</a>
+    </div>
+
+</footer>
+
+<!-- SOCIAL + COUNTRY SELECT -->
+<div class="bottom-area">
+
+    <div class="social">
+        <h3>Connect with us</h3>
+        <div class="icons">
+            ✖  f  in  ▶
+        </div>
+    </div>
+
+    <div class="country-select">
+        <label>Select Country/region</label>
+        <select>
+            <option>India</option>
+            <option>United States</option>
+            <option>United Kingdom</option>
+            <option>Australia</option>
+            <option>Canada</option>
+            <option>China</option>
+            <option>France</option>
+            <option>Germany</option>
+            <option>Japan</option>
+            <option>Singapore</option>
+            <option>South Africa</option>
+            <option>Sri Lanka</option>
+            <option>UAE</option>
+            <option>New Zealand</option>
+            <option>Italy</option>
+            <option>Brazil</option>
+            <option>Mexico</option>
+            <option>Russia</option>
+        </select>
+    </div>
+
+</div>
+
+
+
+
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        body{
+            background-color: lightskyblue;
+        }
+        .container{
+         background-color: aliceblue;
+         height:500px;
+         width:600px;
+         margin:  40px auto;
+         border-radius: 10px ; 
+         padding: 20px;
+         
+         
+        }
+        .heading{
+            text-align: center;
+            color: #451276;
+            font-weight: bold;
+            font-size: 25px;
+        }
+        .search{
+            border:0;
+            outline:none;
+            height:30px;
+            width:300px;
+            border-radius: 10px;
+            margin-left: 150px;
+            top:50px;
+            border-bottom: 5px solid #451276;
+        }
+        .text{
+            text-align: center;
+            position:relative;
+            top:200px;
+        }
+        .bar{
+            border:0px;
+            outline: none;
+            height:35px;
+            width:640px;
+            border-radius: 10px;
+            background-color: #451276;
+            /*margin-right:800px;*/
+            position:relative;
+            top:315px;
+            right:22px ;
+
+        }
+        .fa-solid {
+            position: relative;
+            right: 300px;
+
+        }
+        .fa-location-arrow,.fa-earth-americas,.fa-magnifying-glass-location{
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            top: 290px;
+            left: 250px;
+            color:white;
+        }
+       /* <i class="fa-solid fa-earth-americas"></i>
+       <i class="fa-sharp fa-light fa-magnifying-glass"></i>
+       <i class="fa-solid fa-location-arrow"></i>
+       <i class="fa-solid fa-magnifying-glass-location"></i>
+
+
+*/
+
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="content">
+            <h3 class="heading">Search For City</h3>
+            <input type="text" name="search" class="search" placeholder="        search"  > <i class="fa-solid fa-location-dot"></i> 
+            <p class="text">You have the option to search by city,State, or country names.</p>
+            <input type="text" name="search" class="bar" ><i class="fa-solid fa-location-arrow"></i><i class="fa-solid fa-magnifying-glass-location"></i>
+
+<i class="fa-solid fa-earth-americas"></i>
+
+        </div>
+    </div>
+</body>
+</html>

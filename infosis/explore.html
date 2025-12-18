@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #fff;
+            /* White background for the main page area */
+        }
+
+        /* --- Top Research Header Bar --- */
+        .research-header-bar {
+            background-color: blue;
+            /* The specific reddish-orange color from the image */
+            color: white;
+            padding: 30px 5%;
+            /* Vertical padding and 5% left/right padding */
+            display: flex;
+            justify-content: space-between;
+            /* Space out the text and buttons */
+            align-items: flex-end;
+            /* Align title/subtitle to the bottom */
+        }
+
+       
+
+        .title {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin: 0;
+            line-height: 1;
+        }
+
+        .subtitle {
+            font-size: 1em;
+            margin: 5px 0 0;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 10px;
+            /* Space between buttons */
+        }
+
+        .action-button {
+            text-decoration: none;
+            padding: 8px 15px;
+            font-size: 0.8em;
+            font-weight: bold;
+            border: 1px solid white;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .save-preference {
+            color: white;
+            /* background-color: white;
+     /* Text color matches the bar color */
+        }
+
+        .modify-filters {
+            background-color: transparent;
+            color: white;
+        }
+
+        .action-button:hover {
+            opacity: 0.8;
+        }
+
+        /* Variables for easy theme adjustments */
+        :root {
+            --primary-blue: #007bff;
+            /* Bright blue for header */
+            --light-bg: #f5f5f5;
+            /* Light grey background */
+            --card-bg: #ffffff;
+            /* White background for cards */
+            --text-dark: #333333;
+            --text-light: #555555;
+            --border-color: #dddddd;
+            --cookie-bg: #e0e0e0;
+            /* Light grey for cookie banner */
+            --button-accent: #007bff;
+            /* Blue for the accept button */
+        }
+
+        /* Basic Reset */
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: var(--light-bg);
+
+        }
+
+        /* --- Page Header (Blue Bar) --- */
+        .page-header {
+            background-color: var(--primary-blue);
+            color: white;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 150px;
+        }
+
+        .page-title {
+            margin: 0;
+            font-weight: 300;
+        }
+
+        .header-actions button {
+            background-color: transparent;
+            border: 1px solid white;
+            color: white;
+            padding: 8px 15px;
+            margin-left: 10px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .btn-apply-filters {
+            background-color: white;
+            color: var(--primary-blue);
+        }
+
+        /* --- Main Content Area --- */
+        .content-area {
+            padding: 40px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Content Card Styling */
+        .content-card {
+            display: flex;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            padding: 20px;
+        }
+
+        .card-media {
+            flex-shrink: 0;
+            width: 250px;
+            /* Adjust size based on visual */
+            height: 150px;
+            position: relative;
+            margin-right: 20px;
+        }
+
+        .card-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .duration {
+            position: absolute;
+            bottom: 5px;
+            right: 5px;
+            background-color: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 3px 8px;
+            font-size: 12px;
+        }
+
+        .card-details {
+            flex-grow: 1;
+        }
+
+        .type-label {
+            font-size: 12px;
+            font-weight: bold;
+            color: var(--text-light);
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .card-details h2 {
+            font-size: 20px;
+            color: var(--text-dark);
+            margin: 0 0 10px 0;
+        }
+
+        .card-details p {
+            font-size: 14px;
+            color: var(--text-light);
+            margin: 0 0 15px 0;
+        }
+
+        .card-meta {
+            font-size: 12px;
+            color: var(--text-light);
+        }
+
+        /* --- Cookie Banner at the bottom --- */
+        .cookie-banner-bottom {
+            background-color: var(--cookie-bg);
+            color: var(--text-dark);
+            padding: 10px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            /* Makes it stick to the bottom */
+            bottom: 0;
+            left: 0;
+            width: 90%;
+            /* Since padding is 5% on each side */
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+            font-size: 12px;
+        }
+
+        .cookie-banner-bottom p {
+            margin: 0;
+            flex-basis: 70%;
+        }
+
+        .cookie-banner-bottom a {
+            color: var(--text-dark);
+            font-weight: bold;
+            text-decoration: none;
+            margin-right: 5px;
+        }
+
+        .cookie-full-text {
+            /* Hiding the redundant part visible in the image for cleanliness, 
+       but keeping the basic text as it appears. */
+            display: none;
+        }
+
+        .cookie-actions-bottom {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-choose-cookies {
+            background-color: transparent;
+            color: var(--text-dark);
+            border: none;
+            padding: 8px 15px;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .btn-accept-all-cookies {
+            background-color: var(--button-accent);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+    </style>
+</head>
+
+<body>
+
+
+
+    <div class="explore-page-container">
+        <header class="page-header">
+
+
+            <div class="header-content">
+                <h2 class="title">Explore</h2>
+
+            </div>
+            <div class="header-actions">
+                <a href="save-preference.html" class="action-button save-preference">SAVE PREFERENCE</a>
+                <a href="modify-filters.html" class="action-button modify-filters">MODIFY FILTERS</a>
+            </div>
+    </div>
+
+
+    </header>
+
+    <main class="content-area">
+
+        <section class="content-card article-card">
+            <div class="card-media">
+                <img src="./pics/im1 - Copy.webp" alt="AI in healthcare illustration" class="card-img">
+                <span class="duration">10 min</span>
+            </div>
+            <div class="card-details">
+                <span class="type-label">ARTICLE</span>
+                <h2>AI in healthcare: Barriers and potential</h2>
+                <p>Healthcare enterprises are realizing initial value from AI, within the guardrails set in standard
+                    care processes. Its adoption holds strong potential in improving clinician and doctor-patient
+                    interactions, though barriers have limited its broader use. Clear regulations, responsible AI
+                    practices, AI literacy, workforce training, and digital modernization are all prerequisites to
+                    overcome these barriers and enable AI to reach its full potential in healthcare.</p>
+                <div class="card-meta">
+                    <span class="date">Nov 11, 2025</span>
+                    <span>|</span>
+                    <span class="author">By Chet Winn</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-card video-card">
+            <div class="card-media">
+                <img src="./pics/im2 - Copy.avif" alt="Ericsson supply chain video thumbnail"
+                    class="card-img">
+            </div>
+            <div class="card-details">
+                <span class="type-label">VIDEO</span>
+                <h2>Three-in-a-Box: The collaboration powering Ericsson's supply chain future</h2>
+                <p>Ericsson's digital transformation—powered by SAP and Infosys—redefines supply chain planning for
+                    resilience, speed, and intelligence in a hyper-connected world.</p>
+                <div class="card-meta">
+                    <span class="date">Aug 12, 2024</span>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="content-card video-card">
+            <div class="card-media">
+                <img src="./pics/im3 - Copy.avif" alt="Ericsson supply chain video thumbnail"
+                    class="card-img">
+            </div>
+            <div class="card-details">
+                <span class="type-label">VIDEO</span>
+                <h2>India’s Supply Chains in a World at War: Dr. Gautam Desiraju on Geopolitics & Resilience</h2>
+                <p>This conversation with Dr. Gautam Desiraju explores how India’s supply chains—and the global
+                    order itself—are being reshaped by resilience, complexity, and the new geopolitics of
+                    interdependence.</p>
+                <div class="card-meta">
+                    <span class="date">Nov 12, 2025</span>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="content-card video-card">
+            <div class="card-media">
+                <img src="./pics/im4 - Copy.avif" alt="Ericsson supply chain video thumbnail"
+                    class="card-img">
+            </div>
+            <div class="card-details">
+                <span class="type-label">Article</span>
+                <h2>Smarter, smaller, safer: The case for small language models in financial services</h2>
+                <p>Small language models (SLM) deliver faster, cheaper, and more accurate AI solutions than large
+                    models. They enhance privacy, ensure regulatory compliance, and boost operational efficiency.
+                    Easily customizable and quick to update, SLMs excel in specialized banking tasks. Their accuracy
+                    and flexibility make them well-suited for agentic AI, which requires trustworthy, specialized,
+                    and easy-to-explain intelligence for financial services.</p>
+                <div class="card-meta">
+                    <span class="date">Nov 11, 2025
+                        By Vaibhav Bhokare, Amit Kumar Gupta, Sharan Bathija</span>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="content-card video-card">
+            <div class="card-media">
+                <img src="./pics/im4 - Copy.avif" alt="Ericsson supply chain video thumbnail"
+                    class="card-img">
+            </div>
+            <div class="card-details">
+                <span class="type-label">Article</span>
+                <h2>Microgrids solve major demand at AI data centers</h2>
+                <p>Data centers are driving new and different demand for power. Traditional generation, transmission
+                    and delivery systems are not well-suited to keep pace with the coming requirements. Microgrids
+                    and decentralized generation can reduce grid stress and ensure reliability in power-hungry AI
+                    data centers.</p>
+                <div class="card-meta">
+                    <span class="date">Nov 11, 2025
+                        By Trinakur Biswas, Dr. Satish Balantrapu, Chad Watt</span>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="content-card video-card">
+            <div class="card-media">
+                <img src="./pics/im5 - Copy.avif" alt="Ericsson supply chain video thumbnail"
+                    class="card-img">
+            </div>
+            <div class="card-details">
+                <span class="type-label">Article</span>
+                <h2>How to accelerate innovation with InnerSource</h2>
+                <p>By using the software development strategy InnerSource, organizations can reduce development time
+                    and boost internal collaboration.</p>
+                <div class="card-meta">
+                    <span class="date">Nov 10, 2025
+                        By Amarbir Singh, Rakesh Pissay, Kate Bevan</span>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="content-card video-card">
+            <div class="card-media">
+                <img src="./pics/im6 - Copy.avif" alt="Ericsson supply chain video thumbnail"
+                    class="card-img">
+            </div>
+            <div class="card-details">
+                <span class="type-label">Article</span>
+                <h2>Drive global transformation: How Highly Marelli reinvented operations with SAP S/4HANA and
+                    Infosys</h2>
+                <p>Highly Marelli undertook a bold transformation to unify its global operations, overcoming legacy
+                    system fragmentation and post-acquisition challenges. By implementing SAP S/4HANA on AWS Cloud,
+                    the company built a scalable, modern enterprise foundation to support global growth and agility.
+                </p>
+                <div class="card-meta">
+                    <span class="date">Nov 10, 2025
+                        By Taniya Chandra</span>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="content-card video-card">
+            <div class="card-media">
+                <img src="./pics/im7 - Copy.jpg" alt="Ericsson supply chain video thumbnail"
+                    class="card-img">
+            </div>
+            <div class="card-details">
+                <span class="type-label">Report</span>
+                <h2>AI in CPG: Business Value Radar 2025</h2>
+                <p>AI use cases in CPG generate tangible business value, on par with the industry average. Yet,
+                    achieving AI success remains challenging. Learn the strategic shift needed for success.
+                </p>
+                <div class="card-meta">
+                    <span class="date">Nov 04, 2025
+                        By Priyanka Haldipur, Neeraj Singhi</span>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="content-card video-card">
+            <div class="card-media">
+                <img src="./pics/im8 - Copy.jpg" alt="Ericsson supply chain video thumbnail"
+                    class="card-img">
+            </div>
+            <div class="card-details">
+                <span class="type-label">Report</span>
+                <h2>Enterprise AI architecture and technology: Designing the autonomous future</h2>
+                <p>Artificial intelligence (AI) is accelerating through transformative breakthroughs in agentic
+                    systems, multimodal processing, and frontier cognitive architectures — innovations that are
+                    reshaping the enterprise landscape as we know it.
+                </p>
+                <div class="card-meta">
+                    <span class="date">Nov 04, 2025</span>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="content-card video-card">
+            <div class="card-media">
+                <img src="./pics/im9 - Copy.webp" alt="Ericsson supply chain video thumbnail"
+                    class="card-img">
+            </div>
+            <div class="card-details">
+                <span class="type-label">Article</span>
+                <h2>Meet energy trading’s new challenges with AI</h2>
+                <p>learn how artificial intelligence can help energy traders isolate valuable signals from digital
+                    noise
+                </p>
+                <div class="card-meta">
+                    <span class="date">Nov 04, 2025
+                        By Keith Farris, Bill Bucy, Rama Manne</span>
+                </div>
+            </div>
+
+        </section>
+    </main>
+    </div>
+
+    <div class="cookie-banner-bottom">
+        <span class="article">Article</span>
+        <p>We use cookies to personalise content and ads, to provide social media features and to analyse our traffic.
+            We also disclose information about your use of our site with our social media, advertising and analytics
+            partners. Additional details are available in our <a href="#">privacy statement</a>/<a href="#">cookie
+                policy</a>. <span class="cookie-full-text">We use cookies to personalise content and ads, to provide
+                social media features and to analyse our traffic. We also disclose information about your use of our
+                site with our social media, advertising and analytics partners. Additional details are available in our
+                privacy statement/cookie policy.</span></p>
+        <div class="cookie-actions-bottom">
+            <a href="#" class="btn-choose-cookies">Choose Cookies</a>
+            <button class="btn-accept-all-cookies">Accept All Cookies</button>
+        </div>
+    </div>
+</body>
+
+</html>

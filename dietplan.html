@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diet Plan Generator</title>
+  <link rel="stylesheet" href="./dietplan.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Weekly Diet Plan</h1>
+
+    <div class="input-section">
+      <label>Enter your Age:</label>
+      <input type="number" id="age" placeholder="e.g. 22">
+
+      <label>Enter your Height (cm):</label>
+      <input type="number" id="height" placeholder="e.g. 6">
+
+      <label>Enter your Weight (kg):</label>
+      <input type="number" id="weight" placeholder="e.g. 60">
+
+      <label for="g">Gender :</label>
+       <select name="g" id="g"></select>
+       <input type="radio" name="g" id="M">male
+       <input type="radio" name="g" id="F">female
+        <input type="radio" name="g" id="O">others
+
+      <button onclick="generatePlan()">Get My Diet Plan</button>
+    </div>
+
+    <div id="plan" class="plan-section"></div>
+  </div>
+
+  <script src="./dietplan.js"></script>
+</body>
+</html>

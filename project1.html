@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Diet Plan Generator (Protein-focused)</title>
+<style>
+  :root{
+    --bg:#0f0f12; --card:#141416; --accent:#b74bd1; --muted:#bbb;
+  }
+  body{
+    margin:0; font-family:Inter,Arial,Helvetica,sans-serif;
+    background:linear-gradient(180deg,#080808,#111111); color:#fff;
+    display:flex; justify-content:center; padding:28px;
+  }
+  .wrap{ width:100%; max-width:1100px; display:grid; grid-template-columns:420px 1fr; gap:20px; }
+  .card{ background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border-radius:12px; padding:18px; border:1px solid rgba(255,255,255,0.03); }
+  h2{ margin:0 0 12px 0; color:var(--accent); }
+  label{ display:block; font-size:13px; color:var(--muted); margin-top:10px; }
+  input[type="text"], input[type="number"], select{ width:100%; padding:8px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.06); background:#0b0b0d; color:#fff; margin-top:6px; }
+  .small-row{ display:flex; gap:8px; margin-top:8px; }
+  .small-row > *{ flex:1; }
+  .checkboxes{ display:flex; gap:8px; flex-wrap:wrap; margin-top:6px; }
+  .checkboxes label{ background:rgba(255,255,255,0.03); padding:6px 10px; border-radius:8px; cursor:pointer; display:flex; align-items:center; gap:6px; }
+  button{ margin-top:12px; padding:10px 12px; background:var(--accent); color:#fff; border:none; border-radius:8px; cursor:pointer; }
+  .result-area{ padding:14px; display:flex; gap:18px; align-items:flex-start; flex-direction:column; }
+  .plan-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:10px; }
+  .day-card{ background:rgba(255,255,255,0.02); padding:12px; border-radius:10px; border:1px solid rgba(255,255,255,0.03); }
+  .day-card h4{ margin:0 0 8px 0; color:#fff; font-size:15px;}
+  .meal{ font-size:13px; color:#ddd; margin-bottom:6px; }
+  .tips{ color:#cfc; font-size:13px; margin-top:8px; }
+  .controls{ display:flex; gap:10px; align-items:center; margin-top:12px; }
+  .water-grid{ display:grid; grid-template-columns:repeat(8,auto); gap:8px; align-items:center; }
+  .glass{ width:26px; height:36px; border-radius:4px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.06); display:flex; align-items:center; justify-content:center; font-size:12px; cursor:pointer; color:#999; }
+  .glass.done{ background:linear-gradient(180deg,#5bbdff,#2b9cff); color:#011; border-color:transparent; font-weight:bold; }
+  .pantry{ margin-top:10px; font-size:13px; color:var(--muted); }
+  .pantry button{ background:transparent; border:1px solid rgba(255,255,255,0.05); color:#fff; padding:6px 8px; border-radius:6px; cursor:pointer; margin-left:6px; }
+  .alerts{ margin-top:8px; color:#ffcccb; font-size:13px;}
+  .summary{ font-size:13px; color:#ddd; margin-top:8px;}
+  .small-muted{ font-size:12px; color:var(--muted); margin-top:6px;}
+  /* responsive */
+  @media (max-width:980px){ .wrap{ grid-template-columns:1fr; } .plan-grid{ grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:560px){ .plan-grid{ grid-template-columns:1fr; } .left-controls{flex-direction:column;} }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- LEFT: user inputs -->
+    <div class="card">
+      <h2>Personal Info & Conditions</h2>
+      <label>Age</label>
+      <input id="age" type="number" placeholder="e.g. 25" min="1" />
+      <div class="small-row">
+        <div>
+          <label>Height (cm)</label>
+          <input id="height" type="number" placeholder="170" min="30" />
+        </div>
+        <div>
+          <label>Weight (kg)</label>
+          <input id="weight" type="number" placeholder="60" min="1" />
+        </div>
+      </div>
+      <label>Gender</label>
+      <select id="gender">
+        <option value="female">Female</option>
+        <option value="male">Male</option>
+        <option value="other">Other</option>
+      </select>
+
+      <label>Health Conditions</label>
+      <div class="checkboxes">
+        <label><input id="bp" type="checkbox"> BP</label>
+        <label><input id="sugar" type="checkbox"> Diabetes</label>
+        <label><input id="allergy" type="checkbox"> Allergies (egg/milk/soy)</label>
+      </div>
+
+      <label>Habits</label>
+      <div class="checkboxes">
+        <label><input id="smoke" type="checkbox"> Smoker</label>
+        <label><input id="drink" type="checkbox"> Drinks alcohol</label>
+        <label><input id="active" type="checkbox"> Active (walks / exercise)</label>
+      </div>
+
+      <div style="display:flex;gap:8px;">
+        <button id="generateBtn">Generate Diet Plan</button>
+        <button id="saveBtn" style="background:#2b2b2b">Save (Local)</button>
+      </div>
+
+      <div class="small-muted">Tips: Protein-based & budget-friendly. You should avoid unhealthy habits — drink occasionally, don't smoke.</div>
+      <div class="pantry">
+        <div style="margin-top:10px;"><strong>Pantry API (sim):</strong></div>
+        <div id="pantryList"></div>
+        <div class="small-muted">Click an item to mark <em>out of stock</em> and plans will avoid it.</div>
+      </div>
+    </div>
+
+    <!-- RIGHT: plan and controls -->
+    <div class="card result-area">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2>Your Weekly Plan</h2>
+        <div style="text-align:right">
+          <div class="small-muted">Water: <span id="waterCount">0</span>/8</div>
+          <div class="small-muted">Sleep target: 9 hrs</div>
+          <div class="small-muted">Steps target: 10,000</div>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:18px; align-items:center; margin-top:6px;">
+        <div>
+          <div class="water-grid" id="waterGrid"></div>
+        </div>
+
+        <div style="flex:1">
+          <label>Sleep hours (last night)</label>
+          <input id="sleep" type="number" placeholder="e.g. 7" min="0" />
+          <label style="margin-top:8px;">Today's steps</label>
+          <input id="steps" type="number" placeholder="e.g. 4000" min="0" />
+          <div class="controls">
+            <button id="checkTargets" style="background:#222">Check Targets</button>
+            <button id="regenerate" style="background:#333">Regenerate</button>
+          </div>
+          <div id="alerts" class="alerts"></div>
+        </div>
+      </div>
+
+      <div id="planArea" style="width:100%; margin-top:12px;">
+        <div class="plan-grid" id="planGrid"></div>
+      </div>
+
+      <div class="summary" id="summary"></div>
+    </div>
+  </div>
+
+<script>
+/* -------------------------
+  Simulated Pantry "API"
+  - This simulates fetching pantry data from an API.
+  - In a real app replace with: fetch('/pantry.json').then(r=>r.json())
+--------------------------*/
+const pantryApi = (function(){
+  let pantry = [
+    {id:1, name:'potato', protein:1.6},
+    {id:2, name:'tomato', protein:0.9},
+    {id:3, name:'eggs', protein:13},
+    {id:4, name:'chicken', protein:27},
+    {id:5, name:'paneer', protein:18},
+    {id:6, name:'tofu', protein:8},
+    {id:7, name:'lentils', protein:9},
+    {id:8, name:'milk', protein:3.4},
+    {id:9, name:'peanut', protein:25},
+    {id:10, name:'rice', protein:2.7},
+    {id:11, name:'spinach', protein:2.9}
+  ];
+  return {
+    fetchAll: ()=> new Promise(resolve=> setTimeout(()=> resolve(JSON.parse(JSON.stringify(pantry))), 200)),
+    removeItem: (name)=> new Promise(resolve=> {
+      pantry = pantry.filter(p=>p.name !== name);
+      setTimeout(()=> resolve({ok:true}),120);
+    }),
+    getList: ()=> JSON.parse(JSON.stringify(pantry))
+  };
+})();
+
+/* -------------------------
+  Meal pools (protein centered)
+  Each meal is an object: {name, ingredients:[], proteinEstimate}
+  We'll choose meals depending on health/habits
+--------------------------*/
+const MEAL_POOLS = {
+  defaultBreakfast: [
+    {name:'Boiled eggs + oats', ingredients:['eggs','oats'], protein:18},
+    {name:'Greek yogurt + banana', ingredients:['milk'], protein:12},
+    {name:'Peanut butter toast', ingredients:['peanut','bread'], protein:10},
+    {name:'Omelette + spinach', ingredients:['eggs','spinach'], protein:18},
+  ],
+  defaultLunch: [
+    {name:'Grilled chicken + rice', ingredients:['chicken','rice'], protein:30},
+    {name:'Paneer curry + rice', ingredients:['paneer','rice'], protein:26},
+    {name:'Tofu stir-fry + quinoa', ingredients:['tofu','spinach'], protein:22},
+    {name:'Lentil dal + rice', ingredients:['lentils','rice'], protein:18},
+  ],
+  defaultDinner: [
+    {name:'Grilled fish + salad', ingredients:['fish','tomato'], protein:28},
+    {name:'Paneer salad + sprouts', ingredients:['paneer','spinach'], protein:20},
+    {name:'Lentil soup + boiled egg', ingredients:['lentils','eggs'], protein:20},
+    {name:'Tofu curry + veggies', ingredients:['tofu','tomato'], protein:18},
+  ]
+};
+
+/* If user has BP or Diabetes, avoid high salt/fried items and avoid sugary items.
+   We'll filter meal pools differently depending on conditions and habits like smoking/drinking.
+*/
+
+let currentPantry = []; // will be loaded from "API"
+
+function renderPantry(){
+  const el = document.getElementById('pantryList');
+  el.innerHTML = '';
+  currentPantry.forEach(it=>{
+    const btn = document.createElement('button');
+    btn.textContent = it.name;
+    btn.onclick = async ()=> {
+      if(!confirm(`Mark "${it.name}" as OUT OF STOCK? This will remove it from pantry.`)) return;
+      await pantryApi.removeItem(it.name);
+      await loadPantry();
+      generatePlan();
+    };
+    el.appendChild(btn);
+  });
+}
+
+async function loadPantry(){
+  currentPantry = await pantryApi.fetchAll();
+  renderPantry();
+}
+
+/* utility: check if meal ingredients are available */
+function mealAvailable(meal){
+  for(const ing of meal.ingredients){
+    if(!currentPantry.some(p => p.name.toLowerCase() === ing.toLowerCase())) return false;
+  }
+  return true;
+}
+
+/* Choose a meal from pool based on conditions */
+function pickMeal(pool, conditions){
+  // filter available
+  let candidates = pool.filter(meal => mealAvailable(meal));
+  // filter for health:
+  if(conditions.bp){
+    // avoid 'fried' or heavy-salt -> as we don't have fried flag, we deprioritize meals with 'rice' (example)
+    candidates = candidates.filter(m => !m.ingredients.includes('rice') || m.name.toLowerCase().includes('grilled'));
+  }
+  if(conditions.sugar){
+    // avoid milk-heavy / sugary fruits - deprioritize 'milk' meals
+    candidates = candidates.filter(m => !m.ingredients.includes('milk'));
+  }
+  if(conditions.drink){
+    // if drinks alcohol, suggest higher protein and liver-friendly items
+    candidates = candidates.sort((a,b)=> b.protein - a.protein);
+  }
+  // if smoker, prefer antioxidant-rich veggies (spinach/tomato) + protein
+  if(conditions.smoke){
+    candidates = candidates.filter(m => m.ingredients.includes('spinach') || m.ingredients.includes('tomato') || m.ingredients.includes('lentils')).concat(candidates);
+  }
+
+  // fallback to pool if nothing left after filtering
+  if(candidates.length === 0) candidates = pool.filter(m => true);
+
+  // choose a random candidate
+  const choice = candidates[Math.floor(Math.random()*candidates.length)];
+  return choice;
+}
+
+/* Generate a full week plan as array of day => {breakfast,lunch,dinner} */
+function generateWeekPlan(conditions){
+  const days = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+  const week = [];
+  for(const day of days){
+    const breakfast = pickMeal(MEAL_POOLS.defaultBreakfast, conditions);
+    const lunch = pickMeal(MEAL_POOLS.defaultLunch, conditions);
+    const dinner = pickMeal(MEAL_POOLS.defaultDinner, conditions);
+    week.push({day, breakfast, lunch, dinner});
+  }
+  return week;
+}
+
+/* UI helpers */
+function showPlan(week){
+  const grid = document.getElementById('planGrid');
+  grid.innerHTML = '';
+  week.forEach(d=>{
+    const card = document.createElement('div');
+    card.className = 'day-card';
+    card.innerHTML = `<h4>${d.day}</h4>
+      <div class="meal"><strong>Breakfast:</strong> ${d.breakfast.name}</div>
+      <div class="meal"><strong>Lunch:</strong> ${d.lunch.name}</div>
+      <div class="meal"><strong>Dinner:</strong> ${d.dinner.name}</div>
+      <div style="margin-top:8px; font-size:12px; color:var(--muted)">
+        <em>Tip:</em> Try to include protein with each meal.
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+/* Save & load user info from localStorage */
+function saveUser(){
+  const data = collectFormData();
+  localStorage.setItem('diet_user', JSON.stringify(data));
+  alert('User saved locally.');
+}
+function loadUser(){
+  const raw = localStorage.getItem('diet_user');
+  if(!raw) return;
+  const data = JSON.parse(raw);
+  document.getElementById('age').value = data.age || '';
+  document.getElementById('height').value = data.height || '';
+  document.getElementById('weight').value = data.weight || '';
+  document.getElementById('gender').value = data.gender || 'female';
+  document.getElementById('bp').checked = !!data.bp;
+  document.getElementById('sugar').checked = !!data.sugar;
+  document.getElementById('allergy').checked = !!data.allergy;
+  document.getElementById('smoke').checked = !!data.smoke;
+  document.getElementById('drink').checked = !!data.drink;
+  document.getElementById('active').checked = !!data.active;
+}
+
+/* collect form values */
+function collectFormData(){
+  return {
+    age: Number(document.getElementById('age').value),
+    height: Number(document.getElementById('height').value),
+    weight: Number(document.getElementById('weight').value),
+    gender: document.getElementById('gender').value,
+    bp: document.getElementById('bp').checked,
+    sugar: document.getElementById('sugar').checked,
+    allergy: document.getElementById('allergy').checked,
+    smoke: document.getElementById('smoke').checked,
+    drink: document.getElementById('drink').checked,
+    active: document.getElementById('active').checked
+  };
+}
+
+/* water UI */
+function buildWaterGrid(){
+  const grid = document.getElementById('waterGrid');
+  grid.innerHTML = '';
+  for(let i=0;i<8;i++){
+    const g = document.createElement('div');
+    g.className = 'glass';
+    g.textContent = (i+1);
+    g.dataset.index = i;
+    g.onclick = ()=> {
+      g.classList.toggle('done');
+      updateWaterCount();
+    }
+    grid.appendChild(g);
+  }
+  updateWaterCount();
+}
+function updateWaterCount(){
+  const done = document.querySelectorAll('.glass.done').length;
+  document.getElementById('waterCount').textContent = done;
+}
+
+/* check targets: sleep and steps and water */
+function checkTargets(){
+  const sleep = Number(document.getElementById('sleep').value||0);
+  const steps = Number(document.getElementById('steps').value||0);
+  const water = Number(document.getElementById('waterCount').textContent||0);
+  const alerts = [];
+  if(water < 8) alerts.push('Try to drink 8 glasses of water daily.');
+  if(sleep < 9) alerts.push('Aim for 9 hours of sleep for optimal recovery.');
+  if(steps < 10000) alerts.push('Try to reach 10,000 steps per day.');
+  document.getElementById('alerts').textContent = alerts.join(' • ');
+  if(alerts.length === 0) document.getElementById('alerts').textContent = 'Good job! Targets met today.';
+}
+
+/* main generate handler */
+async function generatePlan(){
+  const user = collectFormData();
+  if(!user.age || !user.height || !user.weight){
+    alert('Please fill age, height and weight.');
+    return;
+  }
+  // create conditions object
+  const conditions = {
+    bp:user.bp, sugar:user.sugar, smoke:user.smoke, drink:user.drink, allergy:user.allergy, active:user.active
+  };
+
+  // compute BMI and protein suggestion
+  const heightM = user.height/100;
+  const bmi = +(user.weight / (heightM*heightM)).toFixed(1);
+  let proteinPerKg = 1.2; // default moderate-protein
+  if(user.active) proteinPerKg = 1.6;
+  if(user.age > 60) proteinPerKg = 1.2;
+  if(user.smoke) proteinPerKg = Math.min(1.6, proteinPerKg+0.2); // smokers may need slightly more protein
+  if(user.drink) proteinPerKg = Math.min(1.8, proteinPerKg+0.1);
+
+  // dietary adjustments for conditions
+  let advice = [];
+  if(user.bp) advice.push('Low salt & avoid heavy fried items due to BP.');
+  if(user.sugar) advice.push('Avoid sugary items & excessive carbs due to diabetes.');
+  if(user.drink) advice.push('Avoid alcohol daily — only occasional. Increase protein & hydration.');
+  if(user.smoke) advice.push('Avoid processed foods; include antioxidant-rich veggies & protein.');
+  if(user.allergy) advice.push('You indicated allergies — avoid egg/milk/soy if applicable in meals.');
+
+  // create week plan from meal pools
+  const week = generateWeekPlan(conditions);
+
+  // filter out meals containing allergens if allergy checked (for demo assume eggs/milk/soy)
+  if(user.allergy){
+    week.forEach(d=>{
+      ['breakfast','lunch','dinner'].forEach(m=>{
+        if(d[m].ingredients.some(i=>['eggs','milk','tofu','paneer'].includes(i))){
+          // try to pick alternative from other pool that doesn't have those ingredients
+          const pool = m==='breakfast' ? MEAL_POOLS.defaultBreakfast : (m==='lunch'?MEAL_POOLS.defaultLunch:MEAL_POOLS.defaultDinner);
+          const alt = pool.find(x=> !x.ingredients.some(i=>['eggs','milk','tofu','paneer'].includes(i)) && mealAvailable(x));
+          if(alt) d[m] = alt;
+        }
+      });
+    });
+  }
+
+  // show week
+  showPlan(week);
+
+  // summary
+  const proteinGoal = Math.round(user.weight * proteinPerKg);
+  document.getElementById('summary').innerHTML = `
+    <div><strong>BMI:</strong> ${bmi} &nbsp; <strong>Protein goal/day:</strong> ~${proteinGoal} g</div>
+    <div class="small-muted">Notes: ${advice.length? advice.join(' • '): 'Standard protein focused plan.'}</div>
+    <div class="small-muted">Habit advice:
+      ${user.drink ? '<strong style="color:#ffddcc">Do not drink daily — drink occasionally only.</strong>' : 'No alcohol habit.'}
+      ${user.smoke ? '<strong style="color:#ffdede">Smoking harms health — include antioxidants & protein</strong>' : ''}
+    </div>
+  `;
+}
+
+/* init + events */
+document.getElementById('generateBtn').addEventListener('click', generatePlan);
+document.getElementById('regenerate').addEventListener('click', generatePlan);
+document.getElementById('saveBtn').addEventListener('click', saveUser);
+document.getElementById('checkTargets').addEventListener('click', checkTargets);
+
+(async function init(){
+  await loadPantry();
+  buildWaterGrid();
+  loadUser();
+  // auto generate if user saved
+  const raw = localStorage.getItem('diet_user');
+  if(raw) generatePlan();
+})();
+</script>
+</body>
+</html>

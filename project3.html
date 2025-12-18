@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health & Lifestyle Tracker</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 30px 0;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h2 {
+            color: #2575fc;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #444;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #2575fc;
+            outline: none;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(37, 117, 252, 0.4);
+        }
+
+        .btn-small {
+            padding: 8px 15px;
+            font-size: 14px;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #2575fc;
+            color: #2575fc;
+        }
+
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 0 -15px;
+        }
+
+        .col {
+            flex: 1;
+            padding: 0 15px;
+            min-width: 300px;
+        }
+
+        .water-tracker {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #2575fc 0%, #6a11cb 100%);
+            color: white;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+
+        .water-tracker h3 {
+            margin-bottom: 15px;
+        }
+
+        .water-glasses {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .water-glass {
+            width: 50px;
+            height: 70px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 0 0 10px 10px;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .water-glass.filled::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 80%;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 0 0 10px 10px;
+        }
+
+        .sleep-tracker,
+        .steps-tracker {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 15px;
+        }
+
+        .progress-container {
+            flex: 1;
+            height: 20px;
+            background: #f0f0f0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 0 15px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #6a11cb, #2575fc);
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+
+        .summary {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .summary h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            padding-bottom: 10px;
+        }
+
+        .summary-item {
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .alert {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            background: #4CAF50;
+            color: white;
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            transform: translateX(150%);
+            transition: transform 0.5s ease;
+        }
+
+        .alert.show {
+            transform: translateX(0);
+        }
+
+        .radio-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+        }
+
+        .radio-option input {
+            width: auto;
+            margin-right: 8px;
+        }
+
+        /* Daily Recommendations Styles */
+        .daily-recommendations {
+            margin-top: 30px;
+            display: none;
+        }
+
+        .recommendation-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .recommendation-card h3 {
+            color: #2575fc;
+            margin-bottom: 15px;
+            text-align: center;
+            border-bottom: 1px solid #f0f0f0;
+            padding-bottom: 10px;
+        }
+
+        .meal-recommendation {
+            margin-bottom: 15px;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 8px;
+        }
+
+        .meal-recommendation h4 {
+            color: #6a11cb;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .meal-details {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+        }
+
+        .nutrition-info {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .calories {
+            font-weight: bold;
+            color: #2575fc;
+        }
+
+        .day-selector {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            overflow-x: auto;
+            padding: 10px 0;
+        }
+
+        .day-btn {
+            padding: 10px 15px;
+            background: #f0f0f0;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .day-btn.active {
+            background: #2575fc;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .col {
+                flex: 100%;
+            }
+
+            .sleep-tracker,
+            .steps-tracker {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .progress-container {
+                width: 100%;
+                margin: 10px 0;
+            }
+
+            .day-selector {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Health & Lifestyle Tracker</h1>
+            <p>Track your health metrics and get personalized daily meal recommendations</p>
+        </header>
+
+        <div class="row">
+            <div class="col">
+                <div class="card">
+                    <h2>Personal Information</h2>
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" placeholder="Enter your name">
+                    </div>
+                    <div class="form-group">
+                        <label for="age">Age</label>
+                        <input type="number" id="age" placeholder="Enter your age">
+                    </div>
+                    <div class="form-group">
+                        <label for="gender">Gender</label>
+                        <select id="gender">
+                            <option value="">Select Gender</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="height">Height (cm)</label>
+                        <input type="number" id="height" placeholder="Enter height in cm">
+                    </div>
+                    <div class="form-group">
+                        <label for="weight">Weight (kg)</label>
+                        <input type="number" id="weight" placeholder="Enter weight in kg">
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2>Health Conditions</h2>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="diabetes" name="condition" value="diabetes">
+                            <label for="diabetes">Diabetes</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="hypertension" name="condition" value="hypertension">
+                            <label for="hypertension">Hypertension</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="heart" name="condition" value="heart">
+                            <label for="heart">Heart Disease</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="asthma" name="condition" value="asthma">
+                            <label for="asthma">Asthma</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="none" name="condition" value="none">
+                            <label for="none">None</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="other" name="condition" value="other">
+                            <label for="other">Other</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2>Habits</h2>
+                    <div class="form-group">
+                        <label for="habits">Smoking, Alcohol consumption, etc.</label>
+                        <textarea id="habits" rows="4" placeholder="Describe your habits"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col">
+                <div class="water-tracker">
+                    <h3>Water Intake Tracker</h3>
+                    <p>Goal: 8 glasses per day</p>
+                    <div class="water-glasses" id="waterGlasses">
+                        <!-- Water glasses will be generated by JavaScript -->
+                    </div>
+                    <p>Glasses consumed: <span id="glassesCount">0</span>/8</p>
+                </div>
+
+                <div class="card">
+                    <h2>Sleep Tracker</h2>
+                    <p>Recommended: 9 hours per night</p>
+                    <div class="sleep-tracker">
+                        <span>Sleep Hours:</span>
+                        <div class="progress-container">
+                            <div class="progress-bar" id="sleepProgress" style="width: 0%"></div>
+                        </div>
+                        <input type="number" id="sleepHours" min="0" max="24" value="0" style="width: 80px;">
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2>Steps Tracker</h2>
+                    <p>Recommended: 10,000 steps per day</p>
+                    <div class="steps-tracker">
+                        <span>Steps:</span>
+                        <div class="progress-container">
+                            <div class="progress-bar" id="stepsProgress" style="width: 0%"></div>
+                        </div>
+                        <input type="number" id="steps" min="0" value="0" style="width: 120px;">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card daily-recommendations" id="dailyRecommendations">
+            <h2>Your Daily Meal Recommendations</h2>
+            <p>Based on your health profile and goals</p>
+
+            <div class="day-selector" id="daySelector">
+                <!-- Day buttons will be generated by JavaScript -->
+            </div>
+
+            <div id="recommendationsContainer">
+                <!-- Daily recommendations will be displayed here -->
+            </div>
+
+            <div style="margin-top: 20px; text-align: center;">
+                <button class="btn btn-outline" id="refreshRecommendations">Refresh Today's Recommendations</button>
+            </div>
+        </div>
+
+        <div class="summary">
+            <h2>Health Summary</h2>
+            <div id="healthSummary">
+                <!-- Summary will be generated here -->
+            </div>
+            <button class="btn" id="generateSummary" style="margin-top: 20px; display: block; width: 100%;">Generate
+                Health Summary & Get Daily Recommendations</button>
+        </div>
+    </div>
+
+    <div class="alert" id="alert">Water intake updated!</div>
+
+    <script>
+        // Water tracker functionality
+        const waterGlassesContainer = document.getElementById('waterGlasses');
+        const glassesCount = document.getElementById('glassesCount');
+        const alert = document.getElementById('alert');
+
+        // Initialize water glasses
+        for (let i = 0; i < 8; i++) {
+            const glass = document.createElement('div');
+            glass.className = 'water-glass';
+            glass.addEventListener('click', () => toggleWaterGlass(i));
+            waterGlassesContainer.appendChild(glass);
+        }
+
+        let consumedGlasses = 0;
+
+        function toggleWaterGlass(index) {
+            const glasses = document.querySelectorAll('.water-glass');
+            const glass = glasses[index];
+
+            if (glass.classList.contains('filled')) {
+                glass.classList.remove('filled');
+                consumedGlasses--;
+            } else {
+                glass.classList.add('filled');
+                consumedGlasses++;
+            }
+
+            glassesCount.textContent = consumedGlasses;
+
+            // Show alert with remaining glasses
+            const remaining = 8 - consumedGlasses;
+            if (remaining > 0) {
+                showAlert(`Keep going! ${remaining} glasses remaining.`);
+            } else {
+                showAlert("Congratulations! You've reached your water goal!");
+            }
+        }
+
+        function showAlert(message) {
+            alert.textContent = message;
+            alert.classList.add('show');
+            setTimeout(() => {
+                alert.classList.remove('show');
+            }, 3000);
+        }
+
+        // Sleep tracker
+        const sleepHours = document.getElementById('sleepHours');
+        const sleepProgress = document.getElementById('sleepProgress');
+
+        sleepHours.addEventListener('input', function () {
+            const hours = parseInt(this.value) || 0;
+            const percentage = Math.min((hours / 9) * 100, 100);
+            sleepProgress.style.width = `${percentage}%`;
+
+            if (hours < 7) {
+                sleepProgress.style.background = 'linear-gradient(90deg, #ff6b6b, #ee5a24)';
+            } else if (hours < 9) {
+                sleepProgress.style.background = 'linear-gradient(90deg, #feca57, #ff9ff3)';
+            } else {
+                sleepProgress.style.background = 'linear-gradient(90deg, #6a11cb, #2575fc)';
+            }
+        });
+
+        // Steps tracker
+        const stepsInput = document.getElementById('steps');
+        const stepsProgress = document.getElementById('stepsProgress');
+
+        stepsInput.addEventListener('input', function () {
+            const steps = parseInt(this.value) || 0;
+            const percentage = Math.min((steps / 10000) * 100, 100);
+            stepsProgress.style.width = `${percentage}%`;
+
+            if (steps < 5000) {
+                stepsProgress.style.background = 'linear-gradient(90deg, #ff6b6b, #ee5a24)';
+            } else if (steps < 10000) {
+                stepsProgress.style.background = 'linear-gradient(90deg, #feca57, #ff9ff3)';
+            } else {
+                stepsProgress.style.background = 'linear-gradient(90deg, #6a11cb, #2575fc)';
+            }
+        });
+
+        // Daily Recommendations System
+        const dailyRecommendations = document.getElementById('dailyRecommendations');
+        const daySelector = document.getElementById('daySelector');
+        const recommendationsContainer = document.getElementById('recommendationsContainer');
+        const refreshBtn = document.getElementById('refreshRecommendations');
+
+        const daysOfWeek = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+        const mealTypes = ['Breakfast', 'Lunch', 'Dinner', 'Snacks'];
+
+        // Meal database with nutrition information
+        const mealDatabase = {
+            'Breakfast': [
+                { name: 'Oatmeal with fruits and nuts', calories: 350, protein: '12g', carbs: '55g', fat: '8g' },
+                { name: 'Scrambled eggs with whole wheat toast', calories: 320, protein: '20g', carbs: '25g', fat: '15g' },
+                { name: 'Greek yogurt with granola and honey', calories: 280, protein: '18g', carbs: '35g', fat: '6g' },
+                { name: 'Smoothie bowl with berries and seeds', calories: 300, protein: '10g', carbs: '45g', fat: '10g' },
+                { name: 'Avocado toast with poached eggs', calories: 380, protein: '15g', carbs: '30g', fat: '20g' },
+                { name: 'Protein pancakes with maple syrup', calories: 400, protein: '25g', carbs: '50g', fat: '10g' }
+            ],
+            'Lunch': [
+                { name: 'Grilled chicken salad with vinaigrette', calories: 420, protein: '35g', carbs: '20g', fat: '18g' },
+                { name: 'Quinoa bowl with roasted vegetables', calories: 380, protein: '15g', carbs: '55g', fat: '12g' },
+                { name: 'Turkey and avocado sandwich', calories: 450, protein: '25g', carbs: '40g', fat: '20g' },
+                { name: 'Vegetable stir fry with tofu', calories: 350, protein: '18g', carbs: '40g', fat: '12g' },
+                { name: 'Lentil soup with whole grain bread', calories: 320, protein: '15g', carbs: '45g', fat: '8g' },
+                { name: 'Mediterranean wrap with hummus', calories: 380, protein: '12g', carbs: '50g', fat: '15g' }
+            ],
+            'Dinner': [
+                { name: 'Baked salmon with asparagus and quinoa', calories: 480, protein: '35g', carbs: '40g', fat: '20g' },
+                { name: 'Chicken curry with brown rice', calories: 520, protein: '30g', carbs: '55g', fat: '18g' },
+                { name: 'Vegetable pasta with tomato sauce', calories: 450, protein: '15g', carbs: '65g', fat: '12g' },
+                { name: 'Beef stir fry with broccoli and peppers', calories: 500, protein: '35g', carbs: '30g', fat: '25g' },
+                { name: 'Tofu and vegetable curry', calories: 420, protein: '20g', carbs: '45g', fat: '15g' },
+                { name: 'Stuffed bell peppers with ground turkey', calories: 380, protein: '25g', carbs: '35g', fat: '15g' }
+            ],
+            'Snacks': [
+                { name: 'Apple slices with peanut butter', calories: 200, protein: '6g', carbs: '25g', fat: '10g' },
+                { name: 'Greek yogurt with berries', calories: 150, protein: '12g', carbs: '15g', fat: '4g' },
+                { name: 'Handful of almonds and walnuts', calories: 180, protein: '6g', carbs: '8g', fat: '15g' },
+                { name: 'Carrot sticks with hummus', calories: 120, protein: '4g', carbs: '15g', fat: '6g' },
+                { name: 'Protein shake', calories: 160, protein: '20g', carbs: '10g', fat: '4g' },
+                { name: 'Rice cakes with avocado', calories: 140, protein: '3g', carbs: '18g', fat: '7g' }
+            ]
+        };
+
+        // Initialize day selector
+        function initializeDaySelector() {
+            daysOfWeek.forEach(day => {
+                const dayBtn = document.createElement('button');
+                dayBtn.className = 'day-btn';
+                dayBtn.textContent = day;
+                dayBtn.addEventListener('click', () => showDailyRecommendations(day));
+
+                // Set today as active by default
+                const today = new Date().getDay();
+                const todayIndex = today === 0 ? 6 : today - 1; // Adjust for Sunday
+                if (day === daysOfWeek[todayIndex]) {
+                    dayBtn.classList.add('active');
+                }
+
+                daySelector.appendChild(dayBtn);
+            });
+        }
+
+        // Show daily recommendations for a specific day
+        function showDailyRecommendations(day) {
+            // Update active day button
+            document.querySelectorAll('.day-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.textContent === day) {
+                    btn.classList.add('active');
+                }
+            });
+
+            // Get user profile for personalized recommendations
+            const userProfile = getUserProfile();
+
+            // Generate recommendations based on profile
+            const recommendations = generateDailyRecommendations(userProfile, day);
+
+            // Display recommendations
+            recommendationsContainer.innerHTML = '';
+
+            const recommendationCard = document.createElement('div');
+            recommendationCard.className = 'recommendation-card';
+            recommendationCard.innerHTML = `<h3>${day}'s Meal Plan</h3>`;
+
+            mealTypes.forEach(mealType => {
+                const mealRec = recommendations[mealType];
+                const mealDiv = document.createElement('div');
+                mealDiv.className = 'meal-recommendation';
+                mealDiv.innerHTML = `
+                    <h4>${mealType}</h4>
+                    <p><strong>${mealRec.name}</strong></p>
+                    <div class="meal-details">
+                        <div class="nutrition-info">
+                            Protein: ${mealRec.protein} | Carbs: ${mealRec.carbs} | Fat: ${mealRec.fat}
+                        </div>
+                        <div class="calories">${mealRec.calories} cal</div>
+                    </div>
+                `;
+                recommendationCard.appendChild(mealDiv);
+            });
+
+            // Add daily total
+            const totalCalories = Object.values(recommendations).reduce((sum, meal) => sum + meal.calories, 0);
+            const totalDiv = document.createElement('div');
+            totalDiv.style.marginTop = '15px';
+            totalDiv.style.padding = '10px';
+            totalDiv.style.backgroundColor = '#e6f0ff';
+            totalDiv.style.borderRadius = '6px';
+            totalDiv.style.textAlign = 'center';
+            totalDiv.innerHTML = `<strong>Daily Total: ${totalCalories} calories</strong>`;
+            recommendationCard.appendChild(totalDiv);
+
+            recommendationsContainer.appendChild(recommendationCard);
+        }
+
+        // Get user profile from form inputs
+        function getUserProfile() {
+            const age = parseInt(document.getElementById('age').value) || 30;
+            const gender = document.getElementById('gender').value;
+            const height = parseInt(document.getElementById('height').value) || 170;
+            const weight = parseInt(document.getElementById('weight').value) || 70;
+            const steps = parseInt(document.getElementById('steps').value) || 5000;
+            const sleep = parseInt(document.getElementById('sleepHours').value) || 7;
+
+            // Calculate BMI
+            const bmi = weight / ((height / 100) * (height / 100));
+
+            // Get health condition
+            const conditionInputs = document.querySelectorAll('input[name="condition"]');
+            let condition = 'none';
+            for (const input of conditionInputs) {
+                if (input.checked) {
+                    condition = input.value;
+                    break;
+                }
+            }
+
+            // Get habits
+            const habits = document.getElementById('habits').value.toLowerCase();
+
+            return {
+                age,
+                gender,
+                height,
+                weight,
+                bmi,
+                steps,
+                sleep,
+                condition,
+                habits
+            };
+        }
+
+        // Generate personalized daily recommendations
+        function generateDailyRecommendations(profile, day) {
+            const recommendations = {};
+            const usedMeals = new Set();
+
+            // Calculate daily calorie target based on profile
+            let baseCalories = 2000; // Default base
+            if (profile.gender === 'male') baseCalories = 2200;
+            if (profile.gender === 'female') baseCalories = 1800;
+
+            // Adjust based on age
+            if (profile.age < 25) baseCalories += 100;
+            else if (profile.age > 50) baseCalories -= 100;
+
+            // Adjust based on activity level
+            if (profile.steps < 5000) baseCalories -= 200;
+            else if (profile.steps > 10000) baseCalories += 200;
+
+            // Adjust based on BMI
+            if (profile.bmi < 18.5) baseCalories += 300; // Underweight
+            else if (profile.bmi > 25) baseCalories -= 300; // Overweight
+
+            // Adjust for health conditions
+            if (profile.condition === 'diabetes') {
+                // Lower carb options
+                baseCalories -= 100;
+            } else if (profile.condition === 'hypertension') {
+                // Lower sodium options
+                baseCalories -= 100;
+            } else if (profile.condition === 'heart') {
+                // Heart-healthy options
+                baseCalories -= 150;
+            }
+
+            // Generate meals for each meal type
+            mealTypes.forEach(mealType => {
+                const availableMeals = mealDatabase[mealType].filter(meal => !usedMeals.has(meal.name));
+
+                if (availableMeals.length > 0) {
+                    // Weight the selection based on profile
+                    let selectedMeal;
+
+                    // For diabetes, prioritize lower carb options
+                    if (profile.condition === 'diabetes') {
+                        const lowCarbMeals = availableMeals.filter(meal => {
+                            const carbs = parseInt(meal.carbs);
+                            return carbs < 40;
+                        });
+                        selectedMeal = lowCarbMeals.length > 0 ?
+                            lowCarbMeals[Math.floor(Math.random() * lowCarbMeals.length)] :
+                            availableMeals[Math.floor(Math.random() * availableMeals.length)];
+                    }
+                    // For heart conditions, prioritize lower fat options
+                    else if (profile.condition === 'heart') {
+                        const lowFatMeals = availableMeals.filter(meal => {
+                            const fat = parseInt(meal.fat);
+                            return fat < 15;
+                        });
+                        selectedMeal = lowFatMeals.length > 0 ?
+                            lowFatMeals[Math.floor(Math.random() * lowFatMeals.length)] :
+                            availableMeals[Math.floor(Math.random() * availableMeals.length)];
+                    }
+                    // Default selection
+                    else {
+                        selectedMeal = availableMeals[Math.floor(Math.random() * availableMeals.length)];
+                    }
+
+                    recommendations[mealType] = selectedMeal;
+                    usedMeals.add(selectedMeal.name);
+                }
+            });
+
+            return recommendations;
+        }
+
+        // Refresh today's recommendations
+        function refreshTodaysRecommendations() {
+            const today = new Date().getDay();
+            const todayIndex = today === 0 ? 6 : today - 1; // Adjust for Sunday
+            const todayName = daysOfWeek[todayIndex];
+            showDailyRecommendations(todayName);
+            showAlert("Today's recommendations refreshed!");
+        }
+
+        // Initialize day selector when page loads
+        initializeDaySelector();
+
+        // Add event listener for refresh button
+        refreshBtn.addEventListener('click', refreshTodaysRecommendations);
+
+        // Health summary generation
+        const generateSummaryBtn = document.getElementById('generateSummary');
+        const healthSummary = document.getElementById('healthSummary');
+
+        generateSummaryBtn.addEventListener('click', function () {
+            const name = document.getElementById('name').value || 'Not provided';
+            const age = document.getElementById('age').value || 'Not provided';
+            const gender = document.getElementById('gender').value || 'Not provided';
+            const height = document.getElementById('height').value || 'Not provided';
+            const weight = document.getElementById('weight').value || 'Not provided';
+
+            // Get selected health condition
+            const conditionInputs = document.querySelectorAll('input[name="condition"]');
+            let condition = 'Not specified';
+            for (const input of conditionInputs) {
+                if (input.checked) {
+                    condition = input.value;
+                    break;
+                }
+            }
+
+            const habits = document.getElementById('habits').value || 'None reported';
+            const sleep = document.getElementById('sleepHours').value || '0';
+            const steps = document.getElementById('steps').value || '0';
+
+            let bmi = 'N/A';
+            let bmiCategory = '';
+
+            if (height && weight) {
+                bmi = (weight / ((height / 100) * (height / 100))).toFixed(1);
+
+                if (bmi < 18.5) {
+                    bmiCategory = 'Underweight';
+                } else if (bmi < 25) {
+                    bmiCategory = 'Normal weight';
+                } else if (bmi < 30) {
+                    bmiCategory = 'Overweight';
+                } else {
+                    bmiCategory = 'Obese';
+                }
+            }
+
+            let sleepStatus = '';
+            if (sleep >= 9) {
+                sleepStatus = 'Excellent';
+            } else if (sleep >= 7) {
+                sleepStatus = 'Good';
+            } else {
+                sleepStatus = 'Needs improvement';
+            }
+
+            let stepsStatus = '';
+            if (steps >= 10000) {
+                stepsStatus = 'Excellent';
+            } else if (steps >= 5000) {
+                stepsStatus = 'Good';
+            } else {
+                stepsStatus = 'Needs improvement';
+            }
+
+            healthSummary.innerHTML = `
+                <div class="summary-item">
+                    <span>Name:</span>
+                    <span>${name}</span>
+                </div>
+                <div class="summary-item">
+                    <span>Age:</span>
+                    <span>${age}</span>
+                </div>
+                <div class="summary-item">
+                    <span>Gender:</span>
+                    <span>${gender}</span>
+                </div>
+                <div class="summary-item">
+                    <span>BMI:</span>
+                    <span>${bmi} (${bmiCategory})</span>
+                </div>
+                <div class="summary-item">
+                    <span>Health Condition:</span>
+                    <span>${condition}</span>
+                </div>
+                <div class="summary-item">
+                    <span>Habits:</span>
+                    <span>${habits}</span>
+                </div>
+                <div class="summary-item">
+                    <span>Sleep Quality:</span>
+                    <span>${sleepStatus} (${sleep} hours)</span>
+                </div>
+                <div class="summary-item">
+                    <span>Activity Level:</span>
+                    <span>${stepsStatus} (${steps} steps)</span>
+                </div>
+                <div class="summary-item">
+                    <span>Water Intake:</span>
+                    <span>${consumedGlasses}/8 glasses</span>
+                </div>
+            `;
+
+            // Show daily recommendations section
+            dailyRecommendations.style.display = 'block';
+
+            // Show today's recommendations
+            const today = new Date().getDay();
+            const todayIndex = today === 0 ? 6 : today - 1; // Adjust for Sunday
+            const todayName = daysOfWeek[todayIndex];
+            showDailyRecommendations(todayName);
+
+            showAlert('Health summary generated! Check your daily meal recommendations.');
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Weather Card — Search any location</title>
+  <style>
+    :root{
+      --bg:#cfe9fb;
+      --card:#dff2fb;
+      --accent:#2f1b4f;
+      --muted:#6f6f8f;
+      --white:#ffffff;
+      --pill-radius:18px;
+    }
+    html,body{height:100%;margin:0;font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;}
+    body{
+      background:var(--bg);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+      box-sizing:border-box;
+    }
+
+    /* main card */
+    .app {
+      width:420px;
+      max-width:95vw;
+      background:var(--card);
+      border-radius:18px;
+      box-shadow: 0 6px 0 rgba(47,27,79,0.25), 0 6px 22px rgba(0,0,0,0.05) inset;
+      overflow:hidden;
+    }
+
+    header{
+      padding:22px 28px 6px;
+      text-align:center;
+      color:var(--accent);
+      font-weight:700;
+      font-size:20px;
+    }
+
+   /* .main {
+      padding: 6px 28px 22px;
+      text-align:center;
+    }*/
+
+    /*.big-icon{
+      width:220px;height:220px;margin:12px auto;
+      display:flex;align-items:center;justify-content:center;
+      border-radius:50%;
+      background: radial-gradient(circle at 30% 30%, #ffd24d, #f7b21f 60%);
+      position:relative;
+      box-shadow: 0 10px 40px rgba(247,178,31,0.18), 0 6px 12px rgba(0,0,0,0.06) inset;
+    }*/
+    .big-icon svg{
+        width:80%;
+        height:80%;
+    }
+    /* simple sun rays */
+    .big-icon::before{
+      content:'';
+      position:absolute;inset:auto;left:50%;top:-12px;width:12px;height:24px;
+      transform:translateX(-50%);
+      background:#f3a91c;border-radius:10px;box-shadow: 70px 20px 0 #f3a91c, -70px 20px 0 #f3a91c, 0 70px 0 #f3a91c, 45px 60px 0 #f3a91c, -45px 60px 0 #f3a91c, 100px 0 0 #f3a91c, -100px 0 0 #f3a91c;
+      opacity:0.95;
+    }
+
+    .temp {
+      font-size:84px;font-weight:800;color:var(--accent);margin:8px 0 0;
+      display:flex;align-items:flex-end;justify-content:center;gap:10px;
+    }
+    .temp small{font-size:18px;font-weight:700;color:var(--muted);margin-bottom:8px;}
+
+    .meta {font-size:12px;color:var(--muted);margin-top:6px;}
+
+    /* bottom area with today's mini card + forecast */
+    .bottom {
+      display:flex;
+      gap:16px;
+      padding:18px;
+      align-items:flex-start;
+      justify-content:space-between;
+    }
+
+    .mini {
+      width:110px;background:var(--white);border-radius:14px;padding:14px;box-shadow: 0 8px 16px rgba(47,27,79,0.08);
+      text-align:center;color:var(--accent);
+    }
+    .mini .title{font-size:12px;font-weight:800;margin-bottom:6px;}
+    .mini .small-icon{font-size:26px;margin:6px 0;}
+    .mini .range{font-weight:700;}
+
+    .forecast {
+      flex:1;background:var(--white);border-radius:14px;padding:10px;box-shadow:0 8px 16px rgba(47,27,79,0.08);
+      display:flex;align-items:center;overflow:hidden;
+    }
+    .forecast-track{
+      display:flex;gap:12px;padding:6px;flex-wrap:nowrap;overflow:auto;width:100%;
+      scrollbar-width:none;-ms-overflow-style:none;
+    }
+    .forecast-track::-webkit-scrollbar{display:none;}
+
+    .daycard {
+      min-width:86px;background:transparent;border-radius:12px;padding:10px;text-align:center;border:2px solid rgba(47,27,79,0.06);
+    }
+    .daycard .d{font-size:12px;color:var(--muted);font-weight:700;}
+    .daycard .ic{font-size:22px;margin:6px 0;}
+    .daycard .t{font-weight:800;font-size:16px;color:var(--accent);}
+
+    /* search screen overlay */
+    .search-screen{display:none;padding:28px;text-align:center;}
+    .search-input{
+      display:inline-flex;align-items:center;gap:12px;background:var(--white);padding:12px 16px;border-radius:28px;box-shadow:0 8px 20px rgba(47,27,79,0.06);
+      width:80%;
+    }
+    .search-input input{border:0;outline:0;font-size:14px;width:100%;}
+    .hint{color:var(--muted);margin-top:36px;}
+
+    /* bottom nav */
+    .nav{
+      height:66px;background:var(--accent);display:flex;align-items:center;justify-content:center;gap:34px;
+      color:var(--white);
+      border-top-left-radius:18px;border-top-right-radius:18px;
+    }
+    .nav .btn{width:48px;height:48px;border-radius:50%;background:transparent;display:flex;align-items:center;justify-content:center;border:2px solid rgba(255,255,255,0.08);cursor:pointer;}
+    .nav .btn.primary{background:var(--white);color:var(--accent);width:56px;height:56px;box-shadow:0 6px 18px rgba(0,0,0,0.06);}
+
+    /* list page */
+    .list-page{display:none;padding:22px;gap:16px;}
+    .city-row{background:var(--accent);color:var(--white);padding:18px;border-radius:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;}
+    .city-row .left{font-weight:700;}
+    .city-row .right{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;}
+
+    /* responsive smaller widths */
+    @media (max-width:420px){
+      .big-icon{width:180px;height:180px}
+      .temp{font-size:64px}
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="app" id="app">
+    <header id="headerTitle">Tirupati</header>
+
+    <!-- MAIN VIEW -->
+    <div class="main" id="mainView">
+      <div class="big-icon" id="bigIcon" title="Weather">
+  <svg width="180" height="180" viewBox="0 0 24 24" fill="none">
+    <circle cx="12" cy="12" r="5" fill="#FFD93D"/>
+    <g stroke="#FFC107" stroke-width="2" stroke-linecap="round">
+      <line x1="12" y1="1" x2="12" y2="4"/>
+      <line x1="12" y1="20" x2="12" y2="23"/>
+      <line x1="1" y1="12" x2="4" y2="12"/>
+      <line x1="20" y1="12" x2="23" y2="12"/>
+      <line x1="4.2" y1="4.2" x2="6.3" y2="6.3"/>
+      <line x1="17.7" y1="17.7" x2="19.8" y2="19.8"/>
+      <line x1="4.2" y1="19.8" x2="6.3" y2="17.7"/>
+      <line x1="17.7" y1="6.3" x2="19.8" y2="4.2"/>
+    </g>
+  </svg>
+</div>
+        <!-- decorative - if cloudy we'll overlay a cloud by JS -->
+
+      
+
+      <div class="temp" id="tempDisplay">
+        <span id="tempValue">--°</span>
+        <small id="desc">--</small>
+      </div>
+
+      <div class="meta" id="meta">H: -- | F: --</div>
+
+      <div class="bottom" style="margin-top:12px;">
+        <div class="mini" id="todayMini">
+          <div class="title">TODAY</div>
+          <div class="small-icon" id="todayIcon">☀️</div>
+          <div class="range" id="todayRange">--° / --°</div>
+          <div class="smtext" id="todayText" style="font-size:12px;color:var(--muted)">--</div>
+        </div>
+
+        <div class="forecast">
+          <div style="width:8px"></div>
+          <div class="forecast-track" id="forecastTrack">
+            <!-- day cards inserted here -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEARCH VIEW -->
+    <div class="search-screen" id="searchView">
+      <div style="height:10px"></div>
+      <div class="search-input">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M21 21L16.65 16.65" stroke="#2f1b4f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <input id="searchBox" placeholder="Search city, state, country..." />
+        <button id="searchBtn" style="background:none;border:0;cursor:pointer;font-weight:700;color:var(--accent)">Go</button>
+      </div>
+
+      <p class="hint">You can search by city name (e.g. "London"), state or country.</p>
+    </div>
+
+    <!-- LIST VIEW (multiple saved locations) -->
+    <div class="list-page" id="listView">
+      <div style="font-weight:700;color:var(--accent);margin-bottom:12px">Saved Locations</div>
+      <div id="savedList">
+        <!-- rows -->
+      </div>
+    </div>
+
+    <!-- bottom nav -->
+    <div class="nav">
+      <div class="btn" id="locBtn" title="Current location">📍</div>
+      <div class="btn primary" id="searchNav" title="Search">🔍</div>
+      <div class="btn" id="listNav" title="Saved">🌐</div>
+    </div>
+  </div>
+
+<script>
+/*
+  Weather app (front-end only)
+  Requirements:
+  - Register at https://openweathermap.org and get an API key.
+  - Replace API_KEY variable below with your key.
+*/
+
+const API_KEY = 'YOUR_OPENWEATHERMAP_API_KEY'; // <-- REPLACE THIS
+
+// DOM elements
+const headerTitle = document.getElementById('headerTitle');
+const bigIcon = document.getElementById('bigIcon');
+const tempValue = document.getElementById('tempValue');
+const descEl = document.getElementById('desc');
+const metaEl = document.getElementById('meta');
+
+const todayIcon = document.getElementById('todayIcon');
+const todayRange = document.getElementById('todayRange');
+const todayText = document.getElementById('todayText');
+
+const forecastTrack = document.getElementById('forecastTrack');
+
+const searchNav = document.getElementById('searchNav');
+const searchView = document.getElementById('searchView');
+const mainView = document.getElementById('mainView');
+const listView = document.getElementById('listView');
+const listNav = document.getElementById('listNav');
+const locBtn = document.getElementById('locBtn');
+
+const searchBox = document.getElementById('searchBox');
+const searchBtn = document.getElementById('searchBtn');
+const savedList = document.getElementById('savedList');
+
+let savedLocations = JSON.parse(localStorage.getItem('savedLocations') || '[]');
+
+// Utility: map OpenWeather icon codes to emoji (simple)
+function iconToEmoji(icon) {
+  if (!icon) return '❓';
+  if (icon.includes('d')) {
+    if (icon.startsWith('01')) return '☀️';
+    if (icon.startsWith('02') || icon.startsWith('03')) return '⛅';
+    if (icon.startsWith('04')) return '☁️';
+    if (icon.startsWith('09') || icon.startsWith('10')) return '🌧️';
+    if (icon.startsWith('11')) return '⛈️';
+    if (icon.startsWith('13')) return '❄️';
+    if (icon.startsWith('50')) return '🌫️';
+  } else {
+    // night icons
+    if (icon.startsWith('01')) return '🌙';
+    if (icon.startsWith('02')||icon.startsWith('03')) return '☁️';
+  }
+  return '🌤️';
+}
+
+// Fetch geocoding (city -> lat/lon)
+async function geocodeCity(query) {
+  if (!API_KEY || API_KEY === 'YOUR_OPENWEATHERMAP_API_KEY') {
+    throw new Error('Please set your OpenWeatherMap API key in the code.');
+  }
+  const url = `https://api.openweathermap.org/geo/1.0/direct?q=${encodeURIComponent(query)}&limit=1&appid=${API_KEY}`;
+  const res = await fetch(url);
+  if (!res.ok) throw new Error('Geocode failed');
+  const data = await res.json();
+  if (!data || data.length === 0) throw new Error('Location not found');
+  return data[0]; // has name, lat, lon, country, state
+}
+
+// Fetch weather (One Call)
+async function fetchWeather(lat, lon) {
+  const url = `https://api.openweathermap.org/data/2.5/onecall?lat=${lat}&lon=${lon}&exclude=minutely,hourly,alerts&units=metric&appid=${API_KEY}`;
+  const res = await fetch(url);
+  if (!res.ok) throw new Error('Weather request failed');
+  return res.json();
+}
+
+// Render UI from weather data
+function renderWeather(placeName, weatherData){
+  headerTitle.textContent = placeName;
+
+  const curr = weatherData.current;
+  const daily = weatherData.daily || [];
+
+  // main big icon: show sun or cloud (simple)
+  bigIcon.style.background = 'radial-gradient(circle at 30% 30%, #ffd24d, #f7b21f 60%)';
+  // if cloudy or rain, overlay cloud
+  if (curr.weather && (curr.weather[0].main.toLowerCase().includes('cloud') || curr.weather[0].main.toLowerCase().includes('rain') || curr.weather[0].main.toLowerCase().includes('snow'))){
+    bigIcon.innerHTML = '<svg width="220" height="220" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="g" cx="30%" cy="30%"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#ddd"/></radialGradient></defs><circle cx="80" cy="80" r="60" fill="url(#g)" /><path d="M28 90c0-16 13-28 29-28 6 0 11 2 16 6 4-9 13-16 25-16 15 0 28 11 28 26 0 14-11 26-25 26H54c-15 0-26-11-26-14z" fill="rgba(255,255,255,0.95)"/></svg>';
+  } else {
+    bigIcon.innerHTML = ''; // keep the sun we styled with ::before
+  }
+
+  // temperature
+  tempValue.textContent = Math.round(curr.temp) + '°';
+  descEl.textContent = curr.weather ? curr.weather[0].description : '';
+  metaEl.textContent = `H: ${Math.round(daily[0]?.temp.max ?? curr.temp)} | F: ${Math.round(daily[0]?.temp.min ?? curr.temp)}`;
+
+  // mini today
+  todayIcon.textContent = curr.weather ? iconToEmoji(curr.weather[0].icon) : '☀️';
+  todayRange.textContent = `${Math.round(daily[0]?.temp.min ?? curr.temp)}° / ${Math.round(daily[0]?.temp.max ?? curr.temp)}°`;
+  todayText.textContent = curr.weather ? curr.weather[0].main : '';
+
+  // forecast cards (6 days excluding today)
+  forecastTrack.innerHTML = '';
+  for (let i=1;i<=6;i++){
+    const d = daily[i];
+    if (!d) continue;
+    const day = new Date(d.dt * 1000);
+    const dayName = day.toLocaleDateString(undefined, { weekday: 'short' });
+    const card = document.createElement('div');
+    card.className = 'daycard';
+    card.innerHTML = `<div class="d">${dayName}</div>
+                      <div class="ic">${iconToEmoji(d.weather[0].icon)}</div>
+                      <div class="t">${Math.round(d.temp.day)}°</div>
+                      <div style="font-size:11px;color:var(--muted)">${d.weather[0].main}</div>`;
+    forecastTrack.appendChild(card);
+  }
+}
+
+// Helper: show main view
+function showView(name){
+  mainView.style.display = (name==='main') ? 'block' : 'none';
+  searchView.style.display = (name==='search') ? 'block' : 'none';
+  listView.style.display = (name==='list') ? 'block' : 'none';
+}
+
+// Save location
+function addSavedLocation(name, lat, lon){
+  savedLocations = savedLocations.filter(s => !(s.lat===lat && s.lon===lon)); // dedupe
+  savedLocations.unshift({name,lat,lon});
+  if (savedLocations.length>8) savedLocations.length = 8;
+  localStorage.setItem('savedLocations', JSON.stringify(savedLocations));
+  renderSavedList();
+}
+
+// Render saved list
+function renderSavedList(){
+  savedList.innerHTML = '';
+  if (savedLocations.length === 0) {
+    savedList.innerHTML = '<div style="color:var(--muted)">No saved locations yet. Use search to add.</div>';
+    return;
+  }
+  savedLocations.forEach((s,idx)=>{
+    const row = document.createElement('div');
+    row.className = 'city-row';
+    row.innerHTML = `<div class="left">${s.name}</div>
+                     <div class="right">
+                       <div style="font-size:14px;opacity:0.9">View</div>
+                       <div style="cursor:pointer;padding-left:8px" data-idx="${idx}">➡️</div>
+                     </div>`;
+    row.querySelector('[data-idx]')?.addEventListener('click', ()=> {
+      loadByCoords(s.lat,s.lon,s.name);
+      showView('main');
+    });
+    savedList.appendChild(row);
+  });
+}
+
+// Main load sequence: from query string city name
+async function searchAndShow(query){
+  try {
+    headerTitle.textContent = 'Searching...';
+    const loc = await geocodeCity(query);
+    const weather = await fetchWeather(loc.lat, loc.lon);
+    const prettyName = `${loc.name}${loc.state ? ', '+loc.state : ''}${loc.country ? ', '+loc.country : ''}`;
+    renderWeather(prettyName, weather);
+    addSavedLocation(prettyName, loc.lat, loc.lon);
+    showView('main');
+  } catch (err) {
+    alert('Search error: ' + err.message);
+    headerTitle.textContent = 'Not found';
+  }
+}
+
+// Load by coords (geolocation or saved)
+async function loadByCoords(lat, lon, name){
+  try {
+    headerTitle.textContent = 'Loading...';
+    const weather = await fetchWeather(lat, lon);
+    renderWeather(name || `${lat.toFixed(2)},${lon.toFixed(2)}`, weather);
+    showView('main');
+  } catch (err) {
+    alert('Load error: ' + err.message);
+  }
+}
+
+// Geolocation button
+locBtn.addEventListener('click', ()=>{
+  if (!navigator.geolocation) {
+    alert('Geolocation not supported.');
+    return;
+  }
+  headerTitle.textContent = 'Detecting...';
+  navigator.geolocation.getCurrentPosition(async (pos)=>{
+    const lat = pos.coords.latitude; const lon = pos.coords.longitude;
+    // reverse geocode name
+    try{
+      const geoUrl = `https://api.openweathermap.org/geo/1.0/reverse?lat=${lat}&lon=${lon}&limit=1&appid=${API_KEY}`;
+      const resp = await fetch(geoUrl);
+      const j = await resp.json();
+      const name = j && j[0] ? `${j[0].name}${j[0].country ? ', '+j[0].country : ''}` : `${lat.toFixed(2)},${lon.toFixed(2)}`;
+      loadByCoords(lat, lon, name);
+      addSavedLocation(name, lat, lon);
+    }catch(e){
+      loadByCoords(lat,lon,`${lat.toFixed(2)},${lon.toFixed(2)}`);
+    }
+  }, (err)=>{
+    alert('Geolocation failed: ' + err.message);
+  });
+});
+
+// Search controls
+searchNav.addEventListener('click', ()=> showView('search'));
+searchBox.addEventListener('keydown', (e)=>{ if (e.key==='Enter') searchBtn.click();});
+searchBtn.addEventListener('click', ()=> {
+  const q = searchBox.value.trim();
+  if (!q) { alert('Type a city name first'); return; }
+  searchAndShow(q);
+});
+
+// List nav
+listNav.addEventListener('click', ()=>{
+  renderSavedList();
+  showView('list');
+});
+
+// small keyboard friendly: click anywhere on header to switch to search
+headerTitle.addEventListener('click', ()=> showView('search'));
+
+// initial demo load: load a default city so UI isn't empty
+(async function init(){
+  renderSavedList();
+  showView('main');
+  // Attempt to load default city; if API key not set, show placeholder text
+  if (!API_KEY || API_KEY === 'YOUR_OPENWEATHERMAP_API_KEY') {
+    headerTitle.textContent = 'Set API key';
+    tempValue.textContent = '--°';
+    descEl.textContent = 'Please add your OpenWeatherMap API key in the script';
+    metaEl.textContent = '';
+    todayIcon.textContent = '❗';
+    todayRange.textContent = '--° / --°';
+    forecastTrack.innerHTML = '';
+    return;
+  }
+
+  // try a default city
+  try {
+    await searchAndShow('Tirupati');
+  } catch(e) {
+    console.warn('Default load failed', e);
+  }
+})();
+</script>
+</body>
+</html>

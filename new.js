@@ -1,0 +1,18 @@
+let marks=parseInt(prompt("Enter your number"))
+if (marks>=35)
+    document.writeln("You passed")
+else 
+    document.writeln("you are not qualified")
+if(marks<35)
+    document.writeln("you failed")
+
+if(marks>=90 && marks<=100)
+    document.writeln("distinction")
+if(marks>=80 && marks<=89)
+    document.writeln("firstclass")
+if(marks>=65 && marks<=79)
+    document.writeln("secondclass")
+if(marks>=54 && marks<=64)
+    document.writeln("thirdclass")
+if(marks>=35 && marks<=53)
+    document.writeln("just passed")

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frontend Developer Portfolio</title>
+    <style>
+        * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f7f7f7;
+}
+
+/* NAVBAR */
+header {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px;
+    background: black;
+    color: white;
+    align-items: center;
+}
+
+header nav a {
+    color: white;
+    margin-left: 20px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+header nav a:hover {
+    color: #00b7ff;
+}
+
+#home {
+    height: 100vh;
+    background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+     url('./pics/profile1.png') no-repeat center/cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.home-text {
+    text-align: center;
+    color: white;
+}
+
+.home-text h1 span {
+    color: #00c3ff;
+}
+
+button {
+    padding: 10px 20px;
+    margin-top: 20px;
+    background: #00c3ff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #008ecc;
+}
+
+section {
+    padding: 50px 10%;
+}
+
+h2 {
+    margin-bottom: 20px;
+}
+
+/* SKILLS */
+.skill-box {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.skill-box p {
+    background: black;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 5px;
+}
+
+/* PROJECTS */
+.project-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.project-card {
+    width: 30%;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.project-card:hover {
+    transform: scale(1.03);
+    transition: 0.3s;
+}
+
+/* CONTACT */
+form {
+    display: flex;
+    flex-direction: column;
+    width: 350px;
+}
+
+form input, form textarea {
+    margin-bottom: 15px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    background: black;
+    padding: 15px;
+    color: white;
+    margin-top: 30px;
+}
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <h2 class="logo">MyPortfolio</h2>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <!-- HOME SECTION -->
+    <section id="home">
+        <div class="home-text">
+            <h1>Hello, I'm <span>Latha</span></h1>
+            <p>Frontend Developer who loves to build clean & modern web interfaces.</p>
+            <button onclick="scrollToContact()">Hire Me</button>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about">
+        <h2>About Me</h2>
+        <p>
+            I am a passionate frontend developer with experience in HTML, CSS, JavaScript, 
+            responsive design, and building modern user interfaces.
+        </p>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section id="skills">
+        <h2>My Skills</h2>
+        <div class="skill-box">
+            <p>HTML</p>
+            <p>CSS</p>
+            <p>JavaScript</p>
+            <p>React (Basic)</p>
+            <p>Bootstrap</p>
+        </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects">
+        <h2>Projects</h2>
+
+        <div class="project-container">
+
+            <div class="project-card">
+                <h3>Portfolio Website</h3>
+                <p>A clean and responsive personal portfolio built using HTML, CSS, JS.</p>
+            </div>
+
+            <div class="project-card">
+                <h3>QR Code Generator</h3>
+                <p>Simple website that generates QR codes dynamically.</p>
+            </div>
+
+            <div class="project-card">
+                <h3>Login Form UI</h3>
+                <p>Modern login & signup UI designed using pure CSS.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact">
+        <h2>Contact Me</h2>
+        <form>
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <textarea placeholder="Your Message" rows="4" required></textarea>
+            <button type="submit">Send</button>
+        </form>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2025 Latha — Frontend Developer</p>
+    </footer>
+
+    <script src="portfolio1.js"></script>
+</body>
+</html>

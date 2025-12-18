@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Filter Panel</title>
+    <style>
+        /* Basic Reset and Font */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f0f0f0;
+    
+     /* Simulate the background behind the panel */
+}
+
+/* --- Explore Panel Container (Modal/Sidebar) --- */
+.explore-panel {
+    /* Simulating a fixed or absolute positioned panel */
+    position: absolute; 
+    top: 0;
+    right: 0;
+    width: 90%; /* Max width to fit content based on the image */
+    max-width: 800px; 
+    height: 100vh;
+    background-color: white;
+    padding: 20px 0 0 20px; 
+    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    
+}
+
+/* Panel Header and Close Button */
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-right: 20px;
+    margin-bottom: 30px;
+}
+
+.section-title {
+    font-size: 2em;
+    font-weight: bold;
+    color: #333;
+    margin: 0;
+}
+
+.close-button {
+    background: none;
+    border: none;
+    font-size: 2em;
+    color: #333;
+    cursor: pointer;
+    line-height: 1;
+}
+
+/* --- Filter Groups --- */
+.filter-group {
+    padding-right: 20px;
+    margin-bottom: 30px;
+}
+
+.group-title {
+    font-size: 0.9em;
+    font-weight: bold;
+    color: #999; /* Light grey/faded text color */
+    margin: 0 0 15px;
+}
+
+.filter-tags-container {
+    display: flex;
+    flex-wrap: wrap; /* Allows tags to wrap to the next line */
+    gap: 8px; /* Space between tags */
+}
+
+.filter-tag {
+    /* Style for Industries/Technologies tags (rounded corners) */
+    text-decoration: none;
+    font-size: 0.85em;
+    color: #555;
+    border: 1px solid #ccc;
+    background-color: #f9f9f9;
+    padding: 5px 12px;
+    border-radius: 20px; /* Rounded corners */
+    white-space: nowrap; /* Prevent tag text from breaking */
+    transition: all 0.2s;
+}
+
+.filter-tag:hover {
+    border-color: #007bff;
+    color: #007bff;
+}
+
+/* Style for the Active/Selected Tag */
+.filter-tag.active {
+    background-color: #007bff;
+    color: white;
+    border-color: #007bff;
+}
+
+/* --- Content Type Specific Styling (Rectangular tags) --- */
+.content-type-tags .filter-tag {
+    border-radius: 5px; /* Less rounded/rectangular corners */
+}
+
+.content-type-tags .filter-tag.active {
+    background-color: #e3e3e3; /* Different background for active Content Type */
+    color: #333; /* Darker text for active Content Type */
+    border-color: #333;
+    font-weight: bold;
+}
+
+/* View All Link */
+.view-all {
+    display: block;
+    margin-top: 15px;
+    font-size: 0.9em;
+    color: #007bff;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* --- APPLY Button (Panel Footer) --- */
+.panel-footer {
+    border-top: 1px solid #ddd;
+    padding: 20px 20px 20px 0;
+    margin-top: auto; /* Pushes the footer to the bottom */
+}
+
+.apply-button {
+    background-color: #333; /* Dark background */
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    font-size: 1em;
+    font-weight: bold;
+    cursor: pointer;
+    width: 150px; /* Specific width matching the image */
+    text-align: center;
+    transition: background-color 0.2s;
+}
+
+.apply-button:hover {
+    background-color: #555;
+}
+/* --- Centered Explore Panel Container (Modified CSS) --- */
+.explore-panel {
+    /* Existing Styles Retained: */
+    width: 90%; 
+    max-width: 800px;
+    background-color: white;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3); /* Enhanced shadow */
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+
+    /* --- NEW Centering Properties: --- */
+    position: fixed; /* Use fixed so it stays in the center even when scrolling */
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); /* Moves the element back by half its own width/height */
+    
+    /* Adjust height so it doesn't always fill the screen, making it a true modal */
+    height: auto; 
+    max-height: 90vh; /* Restrict height so it fits on screen */
+    overflow-y: auto; /* Add scrolling if content exceeds max-height */
+
+    /* Reset unnecessary positioning from previous sidebar code */
+    right: auto; 
+}
+
+
+    </style>
+</head>
+<body>
+
+    <div class="explore-panel">
+        <div class="panel-header">
+            <h2 class="section-title">Explore</h2>
+            <button class="close-button">×</button>
+        </div>
+
+        <div class="filter-group">
+            <h3 class="group-title">INDUSTRIES</h3>
+            <div class="filter-tags-container">
+                <a href="#" class="filter-tag">Aerospace and Defence</a>
+                <a href="#" class="filter-tag">Agriculture</a>
+                <a href="#" class="filter-tag active">All</a>
+                <a href="#" class="filter-tag">Automotive</a>
+                <a href="#" class="filter-tag">Chemicals</a>
+                <a href="#" class="filter-tag">Communication Services</a>
+                <a href="#" class="filter-tag">Consumer Packaged Goods</a>
+                <a href="#" class="filter-tag">Energy and Utilities</a>
+                <a href="#" class="filter-tag">Financial Services</a>
+                <a href="#" class="filter-tag">Healthcare</a>
+                <a href="#" class="filter-tag">High Tech</a>
+                <a href="#" class="filter-tag">Industrial Manufacturing</a>
+                <a href="#" class="filter-tag">Insurance</a>
+                <a href="#" class="filter-tag">Life Science</a>
+                <a href="#" class="filter-tag">Logistics and Distribution</a>
+                <a href="#" class="filter-tag">Manufacturing</a>
+            </div>
+            <a href="#" class="view-all">View All</a>
+        </div>
+
+        <div class="filter-group">
+            <h3 class="group-title">TECHNOLOGIES</h3>
+            <div class="filter-tags-container">
+                <a href="#" class="filter-tag">AI and Automation</a>
+                <a href="#" class="filter-tag">Agile and DevOps</a>
+                <a href="#" class="filter-tag active">All</a>
+                <a href="#" class="filter-tag">Applied AI</a>
+                <a href="#" class="filter-tag">Cloud Services</a>
+                <a href="#" class="filter-tag">Digital Commerce</a>
+                <a href="#" class="filter-tag">Digital Interaction</a>
+                <a href="#" class="filter-tag">Digital Technologies</a>
+                <a href="#" class="filter-tag">Digital Transformation</a>
+                <a href="#" class="filter-tag">Digital Workplace</a>
+                <a href="#" class="filter-tag">Digital Workplace Services</a>
+                <a href="#" class="filter-tag">Digitization</a>
+                <a href="#" class="filter-tag">Engineering</a>
+                <a href="#" class="filter-tag">Generative AI</a>
+                <a href="#" class="filter-tag">IT Services</a>
+                <a href="#" class="filter-tag">Modernization</a>
+            </div>
+            <a href="#" class="view-all">View All</a>
+        </div>
+
+        <div class="filter-group content-type-group">
+            <h3 class="group-title">CONTENT TYPE</h3>
+            <div class="filter-tags-container content-type-tags">
+                <a href="#" class="filter-tag content-type-tag active">Article</a>
+                <a href="#" class="filter-tag content-type-tag">Journal</a>
+                <a href="#" class="filter-tag content-type-tag">Report</a>
+            </div>
+            <a href="#" class="view-all">View All</a>
+        </div>
+
+        <div class="panel-footer">
+            <button class="apply-button">APPLY</button>
+        </div>
+    </div>
+
+</body>
+</html>

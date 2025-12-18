@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Infosys – Our People</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #222;
+        }
+
+        /* PURPLE BANNER */
+        .hero {
+            background: #7b1fa2;
+            color: white;
+            margin-top: 100px;
+            padding: 40px 50px;
+            font-size: 48px;
+            font-weight: bold;
+        }
+
+        /* CONTENT */
+        .content {
+            padding: 40px 50px;
+            max-width: 1200px;
+            margin: auto;
+            line-height: 1.6;
+            font-size: 18px;
+        }
+
+        h2 {
+            margin-top: 50px;
+            font-size: 36px;
+            font-weight: bold;
+        }
+
+        /* TEAM SECTION */
+        .team-grid {
+            margin-top: 30px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .team-card {
+            text-align: center;
+        }
+
+        .team-card img {
+            width: 100%;
+            border-radius: 6px;
+            object-fit: cover;
+            height: 350px;
+        }
+
+        .team-card h2 {
+            margin-top: 15px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .team-card p {
+            font-size: 15px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .team-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero {
+                font-size: 36px;
+                padding: 40px 20px;
+            }
+
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Leadership Section */
+        .leadership-section {
+            display: flex;
+            justify-content: space-between;
+            padding: 40px 5%;
+            background: #fafafa;
+            flex-wrap: wrap;
+        }
+
+        .leader {
+            width: 30%;
+            min-width: 260px;
+            margin-bottom: 30px;
+        }
+
+        .leader h2 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .leader .role {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #444;
+        }
+
+        /* SME Section */
+        .sme-section {
+            padding: 50px 5%;
+        }
+
+        .sme-title {
+            font-size: 28px;
+            margin-bottom: 25px;
+        }
+
+        .sme-container {
+            display: flex;
+            justify-content: space-between;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .sme-card {
+            width: 30%;
+            min-width: 260px;
+            background: #f2f2f2;
+            border-radius: 6px;
+            overflow: hidden;
+            text-align: center;
+            padding-bottom: 15px;
+        }
+
+        .sme-card img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+        }
+
+        .sme-card h3 {
+            margin: 10px 0 5px;
+            font-size: 20px;
+        }
+
+        /* Basic Reset and Font */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            /* Light grey background */
+            color: #333;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        /* --- Header Styling --- */
+        .header {
+            background-color: #fff;
+            padding: 10px 20px;
+            border-bottom: 1px solid #ddd;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9em;
+        }
+
+        .logo {
+            font-weight: bold;
+            color: #007bff;
+        }
+
+        .header nav a {
+            margin-left: 15px;
+            text-decoration: none;
+            color: #333;
+        }
+
+        /* --- Form Container Styling --- */
+        .form-container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 40px;
+            background-color: #fff;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .form-container h1 {
+            font-size: 2em;
+            font-weight: normal;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .form-container h3 {
+            font-weight: normal;
+            margin-top: 30px;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .intro-text {
+            text-align: center;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .mandatory-note {
+            font-style: italic;
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .required {
+            color: red;
+            margin-left: 2px;
+        }
+
+        .section-divider {
+            border-top: 1px solid #ddd;
+            margin: 40px 0;
+        }
+
+        /* --- Form Layout (The two-column structure) --- */
+        .form-row {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            flex: 1;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+
+        /* Input Styles */
+        .form-group input[type="text"],
+        .form-group input[type="url"],
+        .form-group input[type="email"],
+        .form-group input[type="tel"],
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            background-color: #f7f7f7;
+            box-sizing: border-box;
+            font-size: 1em;
+            color: #333;
+            outline: none;
+        }
+
+        /* Special background for select/dropdown */
+        .form-group select {
+            background-color: #f7f7f7;
+            /* Custom arrow styling if needed, but keeping it simple here */
+        }
+
+        /* Date Input Styling */
+        .date-input-wrapper {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ccc;
+            background-color: #f7f7f7;
+            box-sizing: border-box;
+        }
+
+        .date-input-wrapper input[type="date"] {
+            border: none;
+            padding: 10px 0 10px 10px;
+            background-color: transparent;
+            /* Hiding the default calendar icon in some browsers */
+            /* Needs more complex hacks for cross-browser consistency */
+        }
+
+        .calendar-icon {
+            font-size: 1.2em;
+            padding: 0 10px;
+            cursor: pointer;
+            color: #555;
+        }
+
+        /* Full Width Group (for the 'Are any other organizations engaged...' field) */
+        .full-width-group {
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .engaged-tag {
+            position: absolute;
+            right: 10px;
+            top: 45px;
+            /* Adjust based on label height */
+            font-size: 0.8em;
+            color: #999;
+        }
+
+        /* --- Checkbox and Radio Button Styling --- */
+
+        .speaker-query-intro {
+            font-size: 0.95em;
+            margin-bottom: 15px;
+        }
+
+        .speaker-checkboxes {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .checkbox-column {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .checkbox-column label {
+            font-weight: normal;
+            font-size: 0.9em;
+            margin-bottom: 5px;
+        }
+
+        .checkbox-column input[type="checkbox"] {
+            margin-right: 5px;
+        }
+
+        .radio-group label {
+            font-weight: bold;
+        }
+
+        .radio-options {
+            display: flex;
+            gap: 20px;
+            margin-top: 10px;
+        }
+
+        .radio-options label {
+            font-weight: normal;
+            font-size: 1em;
+            display: flex;
+            align-items: center;
+        }
+
+        .radio-options input[type="radio"] {
+            margin-right: 5px;
+            /* Making radio buttons look more consistent */
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            border: 1px solid #999;
+            border-radius: 50%;
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+            background-color: #fff;
+            position: relative;
+            top: 0;
+        }
+
+        .radio-options input[type="radio"]:checked {
+            border-color: #007bff;
+        }
+
+        .radio-options input[type="radio"]:checked::before {
+            content: '';
+            display: block;
+            width: 8px;
+            height: 8px;
+            background: #007bff;
+            border-radius: 50%;
+            position: absolute;
+            top: 3px;
+            left: 3px;
+        }
+
+        /* --- Footer/Submit Section --- */
+        .privacy-section {
+            margin: 30px 0 10px;
+        }
+
+        .privacy-link {
+            color: #007bff;
+            text-decoration: none;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+
+        .submit-button {
+            background-color: #e99540;
+            /* Orange/Brown color from the image */
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-top: 10px;
+            box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+        }
+
+        /* --- Responsiveness --- */
+        @media (max-width: 700px) {
+
+            .form-row,
+            .speaker-checkboxes {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .form-container {
+                margin: 20px;
+                padding: 20px;
+            }
+
+            .header nav {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+
+
+    <!-- PURPLE HERO BANNER -->
+    <div class="hero">Our People</div>
+
+    <!-- PAGE CONTENT -->
+    <div class="content">
+        <p>
+            The Infosys Knowledge Institute is made up of a global multi-disciplinary team of industry,
+            technology, content production, and research experts. Led by Dallas-based vice president,
+            Jeff Kavanaugh, the Institute collaborates with a wide range of Infosys subject matter experts
+            as well as with external thought leaders to create compelling and insightful content.
+        </p>
+
+        <h2>Our Team</h2>
+
+        <!-- TEAM GRID -->
+        <div class="team-grid">
+            <!-- Member 1 -->
+            <div class="team-card">
+                <img src="./pics/jeff-kavanaugh - Copy - Copy - Copy (2).avif" alt="Team Member 1" />
+                <h2>Jeff Kavanaugh</h2>
+                <p class="role">VP – Global Head of Infosys Knowledge Institute</p>
+                <p>Leads research on global business and technology trends and serves some of the world's</p>
+            </div>
+
+            <!-- Member 2 -->
+            <div class="team-card">
+                <img src="./pics/samad-masood - Copy - Copy - Copy.avif" alt="Team Member 2" />
+                <h2>Samad Masood</h2>
+                <p class="role">Content Strategy Lead and Head of Europe</p>
+                <p>Leads teams and research on technology and industries and identifies business trends in Europe</p>
+            </div>
+
+            <!-- Member 3 -->
+            <div class="team-card">
+                <img src="./pics/ramesh-n - Copy - Copy - Copy.avif" alt="Team Member 3" />
+                <h2>Ramesh N</h2>
+                <p class="role">Head – Delivery and Operations of Infosys Knowledge Institute, Bangalore</p>
+                <p>Leads research on themes and trends across technology and business</p>
+            </div>
+        </div>
+    </div>
+
+
+    <section class="sme-section">
+        <h2>SMEs</h2>
+
+        <div class="sme-container">
+            <div class="sme-card">
+                <img src="./pics/holly-benson - Copy - Copy - Copy - Copy.avif" alt="SME 1">
+                <h3>Holly Benson</h3>
+                <p class="role">senior Partner,Houston</p>
+                <p>Leads reserach and teams on enterprise change and human capital management</p>
+            </div>
+
+            <div class="sme-card">
+                <img src="./pics/nampuraja.jpeg" alt="SME 2">
+                <h3>Nampuraja Enose</h3>
+                <p class="role">Principal, Bangalore</p>
+                <p>Leads teams in advanced engineering and manufacturing and supports Industry 4.0 research</p>
+            </div>
+
+            <div class="sme-card">
+                <img src="./pics/ashok - Copy.jpeg" alt="SME 3">
+                <h3>Ashok Hedge</h3>
+                <p class="role">Vice-President, Bangalore</p>
+                <p>Leads reserach on banking and capital markets, with emphasis on regulatory and complaince</p>
+            </div>
+        </div>
+    </section>
+    <section class="sme-section">
+
+        <div class="sme-container">
+            <div class="sme-card">
+                <img src="./pics/madhan-raj-jeyapragasam - Copy - Copy - Copy.avif" alt="SME 1">
+                <h3>Madhan-Raj Jeyapragasam</h3>
+                <p class="role">AVP, Chennai</p>
+                <p>Leads reserach and teams on the cloud computing strategy and adoption</p>
+            </div>
+
+            <div class="sme-card">
+                <img src="./pics/manjunatha-g-kukkuru - Copy - Copy - Copy - Copy.avif" alt="SME 2">
+                <h3>Manjunatha G Kukkuru</h3>
+                <p class="role">AVP, Bangalore</p>
+                <p>Leads research on emerging and disruptive technologies</p>
+            </div>
+
+            <div class="sme-card">
+                <img src="./pics/rajesh-menon - Copy (2).avif" alt="SME 3">
+                <h3>Rajesh Menon</h3>
+                <p class="role">Senior Partner, New York</p>
+                <p>Leads reserach on global financial markets and insurance</p>
+            </div>
+        </div>
+    </section>
+    <section class="sme-section">
+        <div class="sme-container">
+            <div class="sme-card">
+                <img src="./pics/monika-orlowska - Copy - Copy - Copy - Copy.avif" alt="SME 1">
+                <h3>Monika Orlowska</h3>
+                <p class="role">Partner, Paris</p>
+                <p>Leads reserach on the finance function across industries</p>
+            </div>
+
+            <div class="sme-card">
+                <img src="./pics/dr-ravi-kumar-gvv - Copy - Copy - Copy - Copy.avif" alt="SME 2">
+                <h3>Ravi Kumar G. V. V.</h3>
+                <p class="role">AVP, Bangalore</p>
+                <p>Leads research on advanced engineering, with focus in aerospace and manufacturing</p>
+            </div>
+
+            <div class="sme-card">
+                <img src="./pics/rafee.jpeg" alt="SME 3">
+                <h3>Rafee Tarafdar</h3>
+                <p class="role">EVP-Chief Technology officer, Infosys</p>
+                <p>Leads reserach on technology Strategy platforms, and scaled agile development</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="form-container">
+        <h1>Request an expert</h1>
+        <p class="intro-text">
+            Please complete the form to help us understand whether we can help and to assess our leader's availability
+        </p>
+        <p class="mandatory-note">* Mandatory fields</p>
+
+        <form action="#" method="POST">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="org-name">Organization name<span class="required">*</span></label>
+                    <input type="text" id="org-name" name="organization_name" required>
+                </div>
+                <div class="form-group">
+                    <label for="event-title">Name/title of event<span class="required">*</span></label>
+                    <input type="text" id="event-title" name="event_title" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="topic">Topic(s):<span class="required">*</span></label>
+                    <input type="text" id="topic" name="topics" required>
+                </div>
+                <div class="form-group">
+                    <label for="location">Event location<span class="required">*</span></label>
+                    <input type="text" id="location" name="event_location" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="appointment-date">Appointment Date and Time</label>
+                    <div class="date-input-wrapper">
+                        <input type="date" id="appointment-date" name="appointment_datetime">
+                        <span class="calendar-icon">📅</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="event-url">URL of event website (if available)</label>
+                    <input type="url" id="event-url" name="event_url">
+                </div>
+            </div>
+
+            <div class="section-divider"></div>
+            <p class="speaker-query-intro">Do you already have any particular Knowledge Institute speakers in mind?
+                Please use the check box list to specify (if any)</p>
+
+            <div class="speaker-checkboxes">
+                <div class="checkbox-column">
+                    <label><input type="checkbox" name="speaker[]" value="Jeff Kavanagh"> Jeff Kavanagh</label>
+                    <label><input type="checkbox" name="speaker[]" value="Holly Benson"> Holly Benson</label>
+                    <label><input type="checkbox" name="speaker[]" value="Rafee Tarafdar"> Rafee Tarafdar</label>
+                    <label><input type="checkbox" name="speaker[]" value="Samad Masood"> Samad Masood</label>
+                </div>
+                <div class="checkbox-column">
+                    <label><input type="checkbox" name="speaker[]" value="Nampuraia Enose"> Nampuraia Enose</label>
+                    <label><input type="checkbox" name="speaker[]" value="Ravi Kumar G. V. V."> Ravi Kumar G. V.
+                        V.</label>
+                    <label><input type="checkbox" name="speaker[]" value="Manjunatha G Kukkuru"> Manjunatha G
+                        Kukkuru</label>
+                    <label><input type="checkbox" name="speaker[]" value="Corey Glickman"> Corey Glickman</label>
+                </div>
+                <div class="checkbox-column">
+                    <label><input type="checkbox" name="speaker[]" value="Rajesh Menon"> Rajesh Menon</label>
+                    <label><input type="checkbox" name="speaker[]" value="Monika Ortowska"> Monika Ortowska</label>
+                    <label><input type="checkbox" name="speaker[]" value="Ashok Hegde"> Ashok Hegde</label>
+                    <label><input type="checkbox" name="speaker[]" value="Madhan Raj Jeyapragasam"> Madhan Raj
+                        Jeyapragasam</label>
+                </div>
+            </div>
+
+            <div class="form-row textarea-row">
+                <div class="form-group">
+                    <label for="contribution-details">Tell us a little about the contribution that you would like the
+                        Knowledge Institute speaker to make: (e.g. Panel member, keynote speech, roundtable)</label>
+                    <textarea id="contribution-details" name="contribution_details" rows="4"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="presentation-duration">Duration of Knowledge Institute presentation: (30 minutes, 1
+                        hour, etc.)</label>
+                    <textarea id="presentation-duration" name="presentation_duration" rows="4"></textarea>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="expected-audience">What is the expected audience for the event?</label>
+                    <select id="expected-audience" name="expected_audience">
+                        <option value="">-- Select Audience --</option>
+                        <option value="executives">Executives</option>
+                        <option value="technical">Technical Staff</option>
+                        <option value="general">General Audience</option>
+                    </select>
+                </div>
+                <div class="form-group radio-group">
+                    <label>Is this event open to media?<span class="required">*</span></label>
+                    <div class="radio-options">
+                        <label><input type="radio" name="open_to_media" value="Yes" required> Yes</label>
+                        <label><input type="radio" name="open_to_media" value="No"> No</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group radio-group">
+                    <label>Will it be on the record?<span class="required">*</span></label>
+                    <div class="radio-options">
+                        <label><input type="radio" name="on_the_record" value="Yes" required> Yes</label>
+                        <label><input type="radio" name="on_the_record" value="No"> No</label>
+                    </div>
+                </div>
+                <div class="form-group radio-group">
+                    <label>Will the event be recorded on video?<span class="required">*</span></label>
+                    <div class="radio-options">
+                        <label><input type="radio" name="recorded_on_video" value="Yes" required> Yes</label>
+                        <label><input type="radio" name="recorded_on_video" value="No"> No</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-divider"></div>
+
+            <div class="form-row">
+                <div class="form-group radio-group">
+                    <label>Will the event be streamed live?<span class="required">*</span></label>
+                    <div class="radio-options">
+                        <label><input type="radio" name="streamed_live" value="Yes" required> Yes</label>
+                        <label><input type="radio" name="streamed_live" value="No"> No</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="sponsors">Who are the sponsors of the event, if applicable:</label>
+                    <input type="text" id="sponsors" name="sponsors">
+                </div>
+            </div>
+
+            <div class="form-group full-width-group">
+                <label for="other-orgs">Are any other organizations engaged in the event? If so, please list and include
+                    details of involvement</label>
+                <input type="text" id="other-orgs" name="other_organizations">
+                <span class="engaged-tag">Engaged</span>
+            </div>
+
+            <h3>Primary point of contact information</h3>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="first-name">First name<span class="required">*</span></label>
+                    <input type="text" id="first-name" name="first_name" required>
+                </div>
+                <div class="form-group">
+                    <label for="company">Company<span class="required">*</span></label>
+                    <input type="text" id="company" name="company" placeholder="To select, begin typing." required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="last-name">Last Name<span class="required">*</span></label>
+                    <input type="text" id="last-name" name="last_name" required>
+                </div>
+                <div class="form-group">
+                    <label for="job-title">Job title<span class="required">*</span></label>
+                    <input type="text" id="job-title" name="job_title" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="email">Email address<span class="required">*</span></label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone number</label>
+                    <input type="tel" id="phone" name="phone_number">
+                </div>
+            </div>
+
+            <div class="privacy-section">
+                <a href="#" class="privacy-link">Privacy Statement</a>
+            </div>
+
+            <button type="submit" class="submit-button">SUBMIT ></button>
+        </form>
+    </div>
+
+
+</body>
+
+</html>

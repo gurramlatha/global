@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #9fbcd1;
+            font-family: "Segoe UI", sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 350px;
+            margin-top: 30px;
+            background: #e5e9ee;
+            padding: 25px;
+            border-radius: 25px;
+            text-align: center;
+        }
+
+        .location {
+            font-size: 24px;
+            font-weight: bold;
+            color: #20204b;
+        }
+
+        .weather-icon {
+            width: 120px;
+            margin: 15px auto;
+        }
+
+        .temp {
+            font-size: 55px;
+            color: #1d1d50;
+            font-weight: bold;
+        }
+
+        .desc {
+            font-size: 18px;
+            margin-top: -8px;
+        }
+
+        .small-box {
+            display: flex;
+            margin-top: 20px;
+            justify-content: space-between;
+        }
+
+        .today-box, .forecast-box {
+            width: 48%;
+            background: #dddfe3;
+            padding: 20px 10px;
+            border-radius: 15px;
+        }
+
+        .bottom-nav {
+            display: flex;
+            justify-content: space-around;
+            padding: 15px 0;
+            background: #24204f;
+            border-radius: 15px;
+            margin-top: 25px;
+        }
+
+        .bottom-nav i {
+            font-size: 20px;
+            color: white;
+            cursor: pointer;
+        }
+
+        /* List Screen */
+        .list-screen {
+            margin-top: 20px;
+        }
+
+        .list-item {
+            background: #24204f;
+            color: white;
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .list-item img {
+            width: 40px;
+        }
+    </style>
+
+    <script src="https://kit.fontawesome.com/a2d9d5a64b.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- MAIN WEATHER SCREEN -->
+        <div id="homeScreen">
+            <div class="location" id="cityName">Loading...</div>
+
+            <img src="" id="mainIcon" class="weather-icon">
+
+            <div class="temp" id="temperature">--°</div>
+            <div class="desc" id="description"></div>
+
+            <div class="small-box">
+                <div class="today-box">
+                    <h4>TODAY</h4>
+                    <p id="todayTemp"></p>
+                    <p id="todayDesc"></p>
+                </div>
+
+                <div class="forecast-box">
+                    <h4>6-DAYS FORECAST</h4>
+                    <p style="font-size: 12px;">(Sample UI Layout)</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- LIST SCREEN -->
+        <div class="list-screen" id="listScreen" style="display:none;">
+            <h3 style="text-align:left;">November 18, 2025</h3>
+
+            <div id="listCities"></div>
+        </div>
+
+        <div class="bottom-nav">
+            <i class="fas fa-location-arrow" onclick="getWeather()"></i>
+            <i class="fas fa-search" onclick="toggleList()"></i>
+            <i class="fas fa-home" onclick="showHome()"></i>
+        </div>
+    </div>
+
+
+    <script>
+        const API_KEY = "YOUR_API_KEY";
+
+        function getWeather(city = "Tirupati") {
+            fetch(`https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${API_KEY}&units=metric`)
+                .then(res => res.json())
+                .then(data => {
+                    document.getElementById("cityName").innerHTML = data.name;
+                    document.getElementById("temperature").innerHTML = Math.round(data.main.temp) + "°";
+                    document.getElementById("description").innerHTML = data.weather[0].description;
+
+                    document.getElementById("todayTemp").innerHTML = 
+                        `Min: ${Math.round(data.main.temp_min)}° / Max: ${Math.round(data.main.temp_max)}°`;
+
+                    document.getElementById("todayDesc").innerHTML = data.weather[0].main;
+
+                    document.getElementById("mainIcon").src =
+                        `https://openweathermap.org/img/wn/${data.weather[0].icon}@4x.png`;
+                });
+        }
+
+        // CITY LIST SCREEN
+        function toggleList() {
+            document.getElementById("homeScreen").style.display = "none";
+            document.getElementById("listScreen").style.display = "block";
+
+            const cities = ["London", "Paris", "New York", "Mumbai", "Tokyo"];
+            const list = document.getElementById("listCities");
+            list.innerHTML = "";
+
+            cities.forEach(city => {
+                fetch(`https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${API_KEY}&units=metric`)
+                    .then(res => res.json())
+                    .then(data => {
+                        list.innerHTML += `
+                            <div class="list-item">
+                                <div>
+                                    <strong>${data.name}</strong><br>
+                                    ${Math.round(data.main.temp)}°
+                                </div>
+                                <img src="https://openweathermap.org/img/wn/${data.weather[0].icon}@2x.png">
+                            </div>
+                        `;
+                    });
+            });
+        }
+
+        function showHome() {
+            document.getElementById("listScreen").style.display = "none";
+            document.getElementById("homeScreen").style.display = "block";
+        }
+
+        // Auto-load
+        getWeather();
+    </script>
+
+</body>
+</html>
